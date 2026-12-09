@@ -1,0 +1,33 @@
+{{- /* Same markup as the default GFM table, wrapped so a wide table scrolls inside its own
+       box on phones. The wrapper takes keyboard focus so it can be scrolled with the arrow
+       keys, and is a named region so a screen reader says what the focus landed on: the
+       column headings, as these tables have no captions. */ -}}
+{{- $headings := slice }}
+{{- range index .THead 0 }}{{ with .Text | plainify | strings.TrimSpace }}{{ $headings = $headings | append . }}{{ end }}{{ end }}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: {{ delimit $headings ", " }}">
+<table
+  {{- range $k, $v := .Attributes }}
+    {{- if $v }}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+    {{- end }}
+  {{- end }}>
+  <thead>
+    {{- range .THead }}
+    <tr>
+      {{- range . }}
+      <th{{ with .Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>{{ .Text }}</th>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>
+      {{- range . }}
+      <td{{ with .Alignment }}{{ printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}{{ end }}>{{ .Text }}</td>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

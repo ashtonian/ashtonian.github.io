@@ -1,0 +1,17 @@
+{{- /* The one place that applies data/upstream_exclude.yaml: returns the projects
+       from data/upstream.json with excluded PRs removed from both their merged (prs)
+       and open lists, and projects left with no merged PRs dropped. Every list, total
+       and project figure on the site reads from this. */ -}}
+{{- $excluded := slice }}
+{{- range hugo.Data.upstream_exclude }}
+  {{- $excluded = $excluded | append .url }}
+{{- end }}
+{{- $projects := slice }}
+{{- range hugo.Data.upstream.projects }}
+  {{- $prs := where .prs "url" "not in" $excluded }}
+  {{- $open := where (.open | default slice) "url" "not in" $excluded }}
+  {{- if $prs }}
+    {{- $projects = $projects | append (merge . (dict "prs" $prs "open" $open)) }}
+  {{- end }}
+{{- end }}
+{{- return $projects }}

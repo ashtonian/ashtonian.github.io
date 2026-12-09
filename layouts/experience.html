@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $periods := partial "experience-periods.html" . }}
+<article>
+  <header class="case-head">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="experience">
+    <ol class="periods">
+      {{- range $periods }}
+      <li class="period">
+        <p class="period-years">{{ .years }}</p>
+        <div class="period-body">
+          <h2 id="{{ .heading | anchorize }}">{{ .heading }}</h2>
+          <p class="period-company">{{ .company }}</p>
+          <p>{{ .summary }} {{ .detail }}</p>
+          <p class="period-areas"><span class="visually-hidden">Areas: </span>{{ range $i, $area := .areas }}{{ if $i }} · {{ end }}<span class="area">{{ $area }}</span>{{ end }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{ end }}

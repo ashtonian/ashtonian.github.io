@@ -1,0 +1,729 @@
+{
+  "generated": "2026-12-09",
+  "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
+  "projects": [
+    {
+      "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
+      "repo": "go-playground/validator",
+      "stars": 20249,
+      "url": "https://github.com/go-playground/validator",
+      "prs": [
+        {
+          "title": "add missing `Engine()` to default validator for gin override example",
+          "url": "https://github.com/go-playground/validator/pull/358",
+          "merged": "2018-05-05"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
+      "repo": "influxdata/telegraf",
+      "stars": 17945,
+      "url": "https://github.com/influxdata/telegraf",
+      "prs": [
+        {
+          "title": "update nsq input plugin to be compatible with latest version 1.0.0-co…",
+          "url": "https://github.com/influxdata/telegraf/pull/3148",
+          "merged": "2017-08-26"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Automatically generate RESTful API documentation with Swagger 2.0 for Go.",
+      "repo": "swaggo/swag",
+      "stars": 13052,
+      "url": "https://github.com/swaggo/swag",
+      "prs": [
+        {
+          "title": "remove panic in favor of printed warning",
+          "url": "https://github.com/swaggo/swag/pull/210",
+          "merged": "2018-09-26"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
+      "repo": "invoiceninja/invoiceninja",
+      "stars": 10658,
+      "url": "https://github.com/invoiceninja/invoiceninja",
+      "prs": [
+        {
+          "title": "Allow a CA certificate for the default MySQL connection",
+          "url": "https://github.com/invoiceninja/invoiceninja/pull/13567",
+          "merged": "2026-12-07"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "A popular .NET validation library for building strongly-typed validation rules.",
+      "repo": "FluentValidation/FluentValidation",
+      "stars": 9782,
+      "url": "https://github.com/FluentValidation/FluentValidation",
+      "prs": [
+        {
+          "title": "initial with severity option feature implementation as per discussed …",
+          "url": "https://github.com/FluentValidation/FluentValidation/pull/227",
+          "merged": "2016-03-14"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
+      "repo": "mostlygeek/llama-swap",
+      "stars": 6435,
+      "url": "https://github.com/mostlygeek/llama-swap",
+      "prs": [
+        {
+          "title": "cmd/kubeswap: configure emptyDir storage limits and medium",
+          "url": "https://github.com/mostlygeek/llama-swap/pull/1422",
+          "merged": "2026-12-08"
+        }
+      ],
+      "open": [
+        {
+          "title": "cmd/kubeswap: configure backend security contexts",
+          "url": "https://github.com/mostlygeek/llama-swap/pull/1421",
+          "opened": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
+      "repo": "vernemq/vernemq",
+      "stars": 3665,
+      "url": "https://github.com/vernemq/vernemq",
+      "prs": [
+        {
+          "title": "bump hackney for upstream fix for unix sockets",
+          "url": "https://github.com/vernemq/vernemq/pull/2579",
+          "merged": "2026-11-10"
+        },
+        {
+          "title": "Update Hackney to 4.9.1",
+          "url": "https://github.com/vernemq/vernemq/pull/2576",
+          "merged": "2026-11-04"
+        },
+        {
+          "title": "fix: make vmq_webhooks.pool_max_connections cap concurrency again",
+          "url": "https://github.com/vernemq/vernemq/pull/2575",
+          "merged": "2026-11-04"
+        },
+        {
+          "title": "make internode cluster readiness check parallel",
+          "url": "https://github.com/vernemq/vernemq/pull/2483",
+          "merged": "2026-04-22"
+        },
+        {
+          "title": "fix incr_socket_close() when clients are rapid connecting/disconnecting",
+          "url": "https://github.com/vernemq/vernemq/pull/2476",
+          "merged": "2026-03-25"
+        },
+        {
+          "title": "Update default rule for all clients",
+          "url": "https://github.com/vernemq/vernemq/pull/2271",
+          "merged": "2024-03-19"
+        }
+      ],
+      "open": [
+        {
+          "title": "feature: add dynamic gossip for cluster",
+          "url": "https://github.com/vernemq/vernemq/pull/2487",
+          "opened": "2026-03-02"
+        },
+        {
+          "title": "fix: silent sub loss during concurrent subs",
+          "url": "https://github.com/vernemq/vernemq/pull/2486",
+          "opened": "2026-03-02"
+        },
+        {
+          "title": "Optimize/shared sub random selection",
+          "url": "https://github.com/vernemq/vernemq/pull/2485",
+          "opened": "2026-02-28"
+        },
+        {
+          "title": "cluster auto balancing",
+          "url": "https://github.com/vernemq/vernemq/pull/2484",
+          "opened": "2026-02-28"
+        },
+        {
+          "title": "optimize inter node connect with exponential back off",
+          "url": "https://github.com/vernemq/vernemq/pull/2482",
+          "opened": "2026-02-28"
+        },
+        {
+          "title": "Add missing modern TLS cipher suites (ChaCha20|DHE-RSA|DHE-PSK)",
+          "url": "https://github.com/vernemq/vernemq/pull/2477",
+          "opened": "2026-02-11"
+        }
+      ]
+    },
+    {
+      "description": "☔️ A complete Go cache library that brings you multiple ways of managing your caches",
+      "repo": "eko/gocache",
+      "stars": 2891,
+      "url": "https://github.com/eko/gocache",
+      "prs": [
+        {
+          "title": "add standard not found error",
+          "url": "https://github.com/eko/gocache/pull/142",
+          "merged": "2022-06-14"
+        },
+        {
+          "title": "chain set to run set on all cache stores",
+          "url": "https://github.com/eko/gocache/pull/146",
+          "merged": "2022-06-10"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Curated list of MQTT brokers, clients, tools, resources and more.",
+      "repo": "awesome-mqtt/awesome-mqtt",
+      "stars": 2420,
+      "url": "https://github.com/awesome-mqtt/awesome-mqtt",
+      "prs": [
+        {
+          "title": "Add mqttv5 to the GoLang clients",
+          "url": "https://github.com/awesome-mqtt/awesome-mqtt/pull/171",
+          "merged": "2026-10-16"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "simple HTTP client in Erlang",
+      "repo": "benoitc/hackney",
+      "stars": 1417,
+      "url": "https://github.com/benoitc/hackney",
+      "prs": [
+        {
+          "title": "fix: pool http+unix connections over the unix socket",
+          "url": "https://github.com/benoitc/hackney/pull/997",
+          "merged": "2026-11-08"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
+      "repo": "hoangsonww/Claude-Code-Agent-Monitor",
+      "stars": 1235,
+      "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
+      "prs": [
+        {
+          "title": "fix(import): read each subagent's tool events once instead of probing per call",
+          "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/416",
+          "merged": "2026-12-05"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
+      "repo": "madeofpendletonwool/PinePods",
+      "stars": 1129,
+      "url": "https://github.com/madeofpendletonwool/PinePods",
+      "prs": [
+        {
+          "title": "perf(api): reduce database work when starting playback",
+          "url": "https://github.com/madeofpendletonwool/PinePods/pull/1009",
+          "merged": "2026-10-30"
+        },
+        {
+          "title": "fix(streaming): support resume and seeking for server downloads (builds on #986)",
+          "url": "https://github.com/madeofpendletonwool/PinePods/pull/1012",
+          "merged": "2026-10-23"
+        },
+        {
+          "title": "fix(playback): keep chosen speed and prevent unwanted restarts (builds on #974)",
+          "url": "https://github.com/madeofpendletonwool/PinePods/pull/1011",
+          "merged": "2026-10-23"
+        },
+        {
+          "title": "fix(mobile): start replayed episodes at the beginning",
+          "url": "https://github.com/madeofpendletonwool/PinePods/pull/1008",
+          "merged": "2026-10-23"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "AWS ECS terraform module",
+      "repo": "arminc/terraform-ecs",
+      "stars": 807,
+      "url": "https://github.com/arminc/terraform-ecs",
+      "prs": [
+        {
+          "title": "alb resource renam https -≥ http",
+          "url": "https://github.com/arminc/terraform-ecs/pull/22",
+          "merged": "2020-06-03"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "CSI Driver for Amazon EFS https://aws.amazon.com/efs/",
+      "repo": "kubernetes-sigs/aws-efs-csi-driver",
+      "stars": 807,
+      "url": "https://github.com/kubernetes-sigs/aws-efs-csi-driver",
+      "prs": [
+        {
+          "title": "update kube dependencies to 1.22.1 and aws-sdk to 1.40.29",
+          "url": "https://github.com/kubernetes-sigs/aws-efs-csi-driver/pull/542",
+          "merged": "2021-09-20"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Lightweight MQTT benchmark tool written in Erlang",
+      "repo": "emqx/emqtt-bench",
+      "stars": 572,
+      "url": "https://github.com/emqx/emqtt-bench",
+      "prs": [
+        {
+          "title": "Add more histogram buckets",
+          "url": "https://github.com/emqx/emqtt-bench/pull/281",
+          "merged": "2025-02-06"
+        },
+        {
+          "title": "socoket -> socket",
+          "url": "https://github.com/emqx/emqtt-bench/pull/271",
+          "merged": "2024-12-01"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Trimmed down {{mustache}} templates in .NET",
+      "repo": "StubbleOrg/Stubble",
+      "stars": 452,
+      "url": "https://github.com/StubbleOrg/Stubble",
+      "prs": [
+        {
+          "title": "Update config docs",
+          "url": "https://github.com/StubbleOrg/Stubble/pull/71",
+          "merged": "2019-08-31"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Resource Query Language for REST",
+      "repo": "a8m/rql",
+      "stars": 366,
+      "url": "https://github.com/a8m/rql",
+      "prs": [
+        {
+          "title": "expose ParseQuery to parse query struct",
+          "url": "https://github.com/a8m/rql/pull/17",
+          "merged": "2019-08-01"
+        },
+        {
+          "title": "add default sort functionality",
+          "url": "https://github.com/a8m/rql/pull/15",
+          "merged": "2019-07-19"
+        }
+      ],
+      "open": [
+        {
+          "title": "expose field object publicly",
+          "url": "https://github.com/a8m/rql/pull/52",
+          "opened": "2023-08-07"
+        },
+        {
+          "title": "support custom ops",
+          "url": "https://github.com/a8m/rql/pull/51",
+          "opened": "2023-08-07"
+        },
+        {
+          "title": "add custom field name support (NameFn)",
+          "url": "https://github.com/a8m/rql/pull/50",
+          "opened": "2023-08-07"
+        }
+      ]
+    },
+    {
+      "description": "Script and create SQL Server objects quickly",
+      "repo": "sethreno/schemazen",
+      "stars": 353,
+      "url": "https://github.com/sethreno/schemazen",
+      "prs": [
+        {
+          "title": "Implementing C# 6.0 Features for readability.",
+          "url": "https://github.com/sethreno/schemazen/pull/115",
+          "merged": "2017-01-28"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Twilio library for Go (golang).",
+      "repo": "sfreiberg/gotwilio",
+      "stars": 341,
+      "url": "https://github.com/sfreiberg/gotwilio",
+      "prs": [
+        {
+          "title": "add initial go build workflow",
+          "url": "https://github.com/sfreiberg/gotwilio/pull/99",
+          "merged": "2021-10-30"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "A redis module, similar to redis hash, but you can set expiration and version for field.",
+      "repo": "tair-opensource/TairHash",
+      "stars": 248,
+      "url": "https://github.com/tair-opensource/TairHash",
+      "prs": [
+        {
+          "title": "add exhgetallwithver",
+          "url": "https://github.com/tair-opensource/TairHash/pull/29",
+          "merged": "2022-06-16"
+        }
+      ],
+      "open": [
+        {
+          "title": "Add last-write-wins writes, deletes and source-of-truth sync",
+          "url": "https://github.com/tair-opensource/TairHash/pull/72",
+          "opened": "2026-11-11"
+        },
+        {
+          "title": "2.0: replicate each write's resulting state",
+          "url": "https://github.com/tair-opensource/TairHash/pull/71",
+          "opened": "2026-11-11"
+        },
+        {
+          "title": "Store each field as one allocation",
+          "url": "https://github.com/tair-opensource/TairHash/pull/70",
+          "opened": "2026-11-11"
+        },
+        {
+          "title": "Fix crashes, use-after-free and leaks in sort/slab mode",
+          "url": "https://github.com/tair-opensource/TairHash/pull/69",
+          "opened": "2026-11-11"
+        },
+        {
+          "title": "Fix CI, run it through tests/run.sh, and test Valkey and newer Redis",
+          "url": "https://github.com/tair-opensource/TairHash/pull/67",
+          "opened": "2026-11-11"
+        },
+        {
+          "title": "add ds_store to gitignore, formatting",
+          "url": "https://github.com/tair-opensource/TairHash/pull/30",
+          "opened": "2022-06-15"
+        }
+      ]
+    },
+    {
+      "description": "DMARC aggregate report parser with a built-in dashboard. One Go binary, IMAP in, SQLite, Prometheus metrics, MCP server. Apache-2.0.",
+      "repo": "dmarcguardhq/parse-dmarc",
+      "stars": 241,
+      "url": "https://github.com/dmarcguardhq/parse-dmarc",
+      "prs": [
+        {
+          "title": "feat(logger): JSON log format",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/266",
+          "merged": "2026-12-09"
+        },
+        {
+          "title": "feat(api): liveness and readiness endpoints",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/265",
+          "merged": "2026-12-09"
+        },
+        {
+          "title": "fix: drain the HTTP server before closing the database on shutdown",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/264",
+          "merged": "2026-12-09"
+        }
+      ],
+      "open": [
+        {
+          "title": "feat(parser): read RFC 9990 reports, normalize results and reject unusable reports",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/268",
+          "opened": "2026-11-21"
+        },
+        {
+          "title": "build: run as a non-root user with a read-only root filesystem",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/267",
+          "opened": "2026-11-21"
+        },
+        {
+          "title": "fix(api): send CORS headers only to configured origins",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/263",
+          "opened": "2026-11-21"
+        },
+        {
+          "title": "fix(imap): bound the connection and every command with a timeout",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/262",
+          "opened": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "description": "auto adjust your GOGC value",
+      "repo": "cch123/gogctuner",
+      "stars": 231,
+      "url": "https://github.com/cch123/gogctuner",
+      "prs": [
+        {
+          "title": "only adjust gc value if its changed, cleanup logs, disable debug logs…",
+          "url": "https://github.com/cch123/gogctuner/pull/10",
+          "merged": "2022-06-04"
+        },
+        {
+          "title": "extract goGC func and add basic tests",
+          "url": "https://github.com/cch123/gogctuner/pull/9",
+          "merged": "2022-06-02"
+        },
+        {
+          "title": "Add logger option and tests",
+          "url": "https://github.com/cch123/gogctuner/pull/7",
+          "merged": "2022-05-27"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "VerneMQ Docker image - Starts the VerneMQ MQTT broker and listens on 1883 and 8080 (for websockets).",
+      "repo": "vernemq/docker-vernemq",
+      "stars": 184,
+      "url": "https://github.com/vernemq/docker-vernemq",
+      "prs": [
+        {
+          "title": "add auto port config to vernemq.sh",
+          "url": "https://github.com/vernemq/docker-vernemq/pull/382",
+          "merged": "2024-04-28"
+        },
+        {
+          "title": "add support for custom ports on the headless service",
+          "url": "https://github.com/vernemq/docker-vernemq/pull/380",
+          "merged": "2024-04-28"
+        },
+        {
+          "title": "update headless service to expose more ports",
+          "url": "https://github.com/vernemq/docker-vernemq/pull/336",
+          "merged": "2023-06-12"
+        }
+      ],
+      "open": [
+        {
+          "title": "feat(statefulset): support readOnlyRootFilesystem",
+          "url": "https://github.com/vernemq/docker-vernemq/pull/435",
+          "opened": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "description": "| Public |  A repository of step templates and other community-contributed extensions to Octopus Deploy",
+      "repo": "OctopusDeploy/Library",
+      "stars": 183,
+      "url": "https://github.com/OctopusDeploy/Library",
+      "prs": [
+        {
+          "title": "Adding option to adjust what recycle events are logged",
+          "url": "https://github.com/OctopusDeploy/Library/pull/405",
+          "merged": "2016-11-04"
+        },
+        {
+          "title": "iis-app-create - Correcting bug caused by Environment variables not expanding",
+          "url": "https://github.com/OctopusDeploy/Library/pull/337",
+          "merged": "2016-06-20"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
+      "repo": "modernc-org/sqlite",
+      "stars": 143,
+      "url": "https://github.com/modernc-org/sqlite",
+      "prs": [
+        {
+          "title": "Prepare the statements of Prepare and PrepareContext with SQLITE_PREPARE_PERSISTENT",
+          "url": "https://github.com/modernc-org/sqlite/pull/18",
+          "merged": "2026-11-30"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Kubernetes CSI driver for TrueNAS Scale",
+      "repo": "fenio/tns-csi",
+      "stars": 139,
+      "url": "https://github.com/fenio/tns-csi",
+      "prs": [
+        {
+          "title": "feat(chart): run the controller non-root with a restricted securityContext",
+          "url": "https://github.com/fenio/tns-csi/pull/349",
+          "merged": "2026-11-26"
+        },
+        {
+          "title": "ci: sign release images and charts, attest build provenance",
+          "url": "https://github.com/fenio/tns-csi/pull/348",
+          "merged": "2026-11-25"
+        },
+        {
+          "title": "feat: support auth.login_ex for API key login",
+          "url": "https://github.com/fenio/tns-csi/pull/335",
+          "merged": "2026-11-18"
+        },
+        {
+          "title": "Add xfsprogs-extra to Dockerfile dependencies",
+          "url": "https://github.com/fenio/tns-csi/pull/144",
+          "merged": "2026-05-16"
+        },
+        {
+          "title": "add vol sector size detection",
+          "url": "https://github.com/fenio/tns-csi/pull/138",
+          "merged": "2026-03-20"
+        },
+        {
+          "title": "Make NVMe-oF discovery command optional",
+          "url": "https://github.com/fenio/tns-csi/pull/130",
+          "merged": "2026-02-26"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "OpenAPI Spec SDK and Converter for OpenAPI 3.0 and 2.0 Specs to Postman 2.0 Collections. Example RingCentral spec included.",
+      "repo": "grokify/spectrum",
+      "stars": 117,
+      "url": "https://github.com/grokify/spectrum",
+      "prs": [
+        {
+          "title": "fixing consumes vs produces header issue",
+          "url": "https://github.com/grokify/spectrum/pull/3",
+          "merged": "2017-09-26"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "NuGet package server powered by Lucene.Net.Linq",
+      "repo": "themotleyfool/NuGet.Lucene",
+      "stars": 62,
+      "url": "https://github.com/themotleyfool/NuGet.Lucene",
+      "prs": [
+        {
+          "title": "Updating source mapping variables based on issue",
+          "url": "https://github.com/themotleyfool/NuGet.Lucene/pull/45",
+          "merged": "2016-11-03"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Drone plugin for triggering Rancher deployments",
+      "repo": "josmo/drone-rancher",
+      "stars": 53,
+      "url": "https://github.com/josmo/drone-rancher",
+      "prs": [
+        {
+          "title": "add `for rancher 1.x only` in initial summary so its clear.",
+          "url": "https://github.com/josmo/drone-rancher/pull/39",
+          "merged": "2020-11-05"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Woodpecker CI Helm Charts",
+      "repo": "woodpecker-ci/helm",
+      "stars": 52,
+      "url": "https://github.com/woodpecker-ci/helm",
+      "prs": [
+        {
+          "title": "fix woodpecker_server to work out of the box",
+          "url": "https://github.com/woodpecker-ci/helm/pull/75",
+          "merged": "2023-09-07"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Terraform module to ease deployment of the AWS ALB Ingress Controller",
+      "repo": "GSA/terraform-kubernetes-aws-load-balancer-controller",
+      "stars": 23,
+      "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller",
+      "prs": [
+        {
+          "title": "add passthrough variables to chart",
+          "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller/pull/16",
+          "merged": "2022-02-03"
+        },
+        {
+          "title": "add destroy command to remove crds",
+          "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller/pull/15",
+          "merged": "2021-10-06"
+        },
+        {
+          "title": "update chart version",
+          "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller/pull/14",
+          "merged": "2021-10-06"
+        },
+        {
+          "title": "Add target_type to target group binding and option to pass 'hostNetowork' option through",
+          "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller/pull/8",
+          "merged": "2021-07-13"
+        },
+        {
+          "title": "Make cr customizable and allow multiple target groups",
+          "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller/pull/7",
+          "merged": "2021-05-26"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Collection of Helm charts that developed by the BeeInventor.",
+      "repo": "BeeInventor/charts",
+      "stars": 10,
+      "url": "https://github.com/BeeInventor/charts",
+      "prs": [
+        {
+          "title": "add extraEnv arg to nsqd statefulset",
+          "url": "https://github.com/BeeInventor/charts/pull/21",
+          "merged": "2022-03-22"
+        },
+        {
+          "title": "Create .gitignore",
+          "url": "https://github.com/BeeInventor/charts/pull/13",
+          "merged": "2021-08-25"
+        },
+        {
+          "title": "add missing docs, priority class, missing extra args",
+          "url": "https://github.com/BeeInventor/charts/pull/7",
+          "merged": "2021-08-24"
+        },
+        {
+          "title": "add nsqd",
+          "url": "https://github.com/BeeInventor/charts/pull/2",
+          "merged": "2021-08-02"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Unofficial Terraform module to create Cloudflare records for setting up FastMail.",
+      "repo": "bluk/terraform-cloudflare-fastmail-dns",
+      "stars": 4,
+      "url": "https://github.com/bluk/terraform-cloudflare-fastmail-dns",
+      "prs": [
+        {
+          "title": "Remove adsp, client_smtp, add dmarc, fix _srv bug",
+          "url": "https://github.com/bluk/terraform-cloudflare-fastmail-dns/pull/1",
+          "merged": "2020-12-11"
+        }
+      ],
+      "open": []
+    }
+  ]
+}

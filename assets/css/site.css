@@ -1,0 +1,1055 @@
+/* Layout: one reading column; each work entry is a two-track row (words | the figure that backs them) that stacks on phones.
+   Rhythm: section to section --space-xl; above a heading --space-l; block to block --space-s;
+   heading or label to its own content closer than to anything else. */
+:root {
+  --bg: #f7f9f9;
+  --fg: #151a1c;
+  --muted: #586368;
+  --rule: #dde3e5;
+  --accent: #006a85;
+  --wash: #e6f0f2;
+
+  /* Code tokens: Dracula's hues, darkened to keep 4.5:1 on --wash. */
+  --code-keyword: #a3144d;
+  --code-type: #036a96;
+  --code-function: #14710a;
+  --code-string: #766311;
+  --code-number: #644ac9;
+  --code-attr: #a34d14;
+  --code-comment: #5e6a6f;
+  --code-deleted: #b3301f;
+
+  --font-text: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2rem;
+
+  --measure: 44rem;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 3.5rem;
+}
+
+/* Dark: Dracula's background, text and purple, with a lighter gray than Dracula's
+   comment colour so secondary text keeps 4.5:1 contrast. Chosen with the header
+   toggle; light is the default. */
+:root[data-theme="dark"] {
+  --bg: #282a36;
+  --fg: #f8f8f2;
+  --muted: #a4a8c0;
+  --rule: #44475a;
+  --accent: #bd93f9;
+  --wash: #343746;
+  /* Dracula's token colours; comments and deletions lightened to keep 4.5:1. */
+  --code-keyword: #ff79c6;
+  --code-type: #8be9fd;
+  --code-function: #50fa7b;
+  --code-string: #f1fa8c;
+  --code-number: #bd93f9;
+  --code-attr: #ffb86c;
+  --code-comment: #9aa5ce;
+  --code-deleted: #ff7b7b;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-kerning: normal;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* One focus ring for everything focusable: links, buttons, code blocks and tables
+   that scroll sideways, and the sort options (drawn on their visible labels). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a:focus-visible {
+  border-radius: 2px;
+}
+
+/* Controls that need JavaScript. head-init.html adds the class before first paint,
+   so they never appear late and shift the page. */
+:root:not(.js) .js-only {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.25;
+  margin: 0;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0;
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: max(16px, env(safe-area-inset-left, 0px));
+  top: 0.5rem;
+  z-index: 1;
+  background: var(--bg);
+  padding: 0.25rem 0.5rem;
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
+  padding-block: var(--space-l) var(--space-xl);
+}
+
+.site-header .name {
+  color: var(--fg);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* Links wrap whole on the narrowest phones rather than breaking inside a name. */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) 1.25rem;
+}
+
+.site-nav a {
+  white-space: nowrap;
+}
+
+/* 40px square: a comfortable touch target around a 20px icon. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -0.5rem -0.5rem -0.5rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+  background: var(--wash);
+}
+
+/* Shows the theme a click switches to. */
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--fg);
+}
+
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.site-footer {
+  display: grid;
+  gap: var(--space-3xs);
+  margin-top: var(--space-xl);
+  padding-block: var(--space-m) var(--space-xl);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.site-footer .contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3xs) var(--space-s);
+}
+
+/* Icon links: 40px square targets that sit flush with the text beside them. */
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-block: -0.5rem;
+  border-radius: 50%;
+}
+
+.icon-link:hover {
+  background: var(--wash);
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+/* Standalone links: at least a 24px-tall touch target (WCAG 2.5.8). The padding
+   is given back by an equal negative margin, so nothing moves. */
+.crumb a,
+.repo,
+.more a,
+.contact > a:not(.icon-link) {
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* Shared blocks */
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--space-s);
+}
+
+.figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  text-align: right;
+}
+
+.figure-value {
+  font-weight: 500;
+  color: var(--fg);
+  font-size: var(--step-0);
+  line-height: 1.4;
+}
+
+.figure-label {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Home */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+
+.intro h1 {
+  font-size: var(--step-3);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  max-width: 40rem;
+}
+
+.intro .meta {
+  color: var(--muted);
+}
+
+.catalog {
+  list-style: none;
+  padding: 0;
+}
+
+.catalog li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.catalog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3xs) var(--space-l);
+  padding-block: var(--space-s);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rows separate from each other, not from the label above or the section below. */
+.catalog li:first-child .catalog-row {
+  padding-top: 0;
+}
+
+.catalog li:last-child .catalog-row {
+  padding-bottom: 0;
+}
+
+.catalog-text {
+  display: grid;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.catalog-name {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.catalog-row:hover .catalog-name,
+.catalog-row:focus-visible .catalog-name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.catalog-sum {
+  color: var(--muted);
+}
+
+.oss-lede {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 36rem;
+}
+
+.oss-lede .num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  margin-top: var(--space-xs);
+}
+
+.principles {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-s);
+  max-width: 38rem;
+}
+
+.principles li {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.evidence {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.evidence a {
+  color: var(--muted);
+}
+
+.evidence a:hover {
+  color: var(--accent);
+}
+
+.also {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.also li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-xs);
+}
+
+.also a {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+.also span {
+  color: var(--muted);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 38rem;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  align-items: baseline;
+}
+
+.timeline .years {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Experience page: the years in their own column, as on the home page's outline. */
+
+.case-head + .experience {
+  margin-top: var(--space-l);
+}
+
+.periods {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-l);
+  max-width: 46rem;
+}
+
+.period {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0 var(--space-s);
+  align-items: baseline;
+}
+
+.period-years {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.period-body {
+  min-width: 0;
+  max-width: 38rem;
+}
+
+.period-body > * + * {
+  margin-top: var(--space-2xs);
+}
+
+.period-body h2 {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.period-body > .period-company {
+  margin-top: var(--space-3xs);
+  color: var(--muted);
+}
+
+.period-body > .period-areas {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.period-areas .area {
+  white-space: nowrap;
+}
+
+.experience > .prose {
+  margin-top: var(--space-l);
+}
+
+/* Project page */
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Case study */
+
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-l);
+}
+
+.crumb {
+  font-size: var(--step--1);
+  font-family: var(--font-mono);
+}
+
+.crumb a {
+  color: var(--muted);
+}
+
+.case-head {
+  min-width: 0;
+}
+
+.case-head > * + * {
+  margin-top: var(--space-xs);
+}
+
+.case-head > .crumb + h1 {
+  margin-top: var(--space-2xs);
+}
+
+.case-head > .facts {
+  margin-top: var(--space-m);
+}
+
+.case-head h1 {
+  font-size: var(--step-3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-s) var(--space-m);
+  padding-block: var(--space-s);
+  border-block: 1px solid var(--rule);
+}
+
+.facts div {
+  display: grid;
+  gap: var(--space-3xs);
+  align-content: start;
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.asof {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.prose {
+  max-width: 40rem;
+  min-width: 0;
+}
+
+.prose > * + * {
+  margin-top: var(--space-s);
+}
+
+.prose > h2 {
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin-top: var(--space-l);
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+}
+
+.prose > h2 + * {
+  margin-top: var(--space-2xs);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.prose pre {
+  margin: 0;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  background: var(--wash);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.prose pre code {
+  font-size: inherit;
+}
+
+/* Syntax highlighting. Hugo emits Chroma's classes (markup.highlight.noClasses = false);
+   tokens map to Dracula's roles, coloured by the --code-* tokens of the active theme. */
+.chroma .k, .chroma .kc, .chroma .kn, .chroma .kp, .chroma .kr,
+.chroma .o, .chroma .ow, .chroma .nt, .chroma .cp, .chroma .cpf {
+  color: var(--code-keyword);
+}
+
+.chroma .kt, .chroma .kd, .chroma .nb, .chroma .nl,
+.chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm {
+  color: var(--code-type);
+}
+
+.chroma .kd, .chroma .nb, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .vm {
+  font-style: italic;
+}
+
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .na, .chroma .gi {
+  color: var(--code-function);
+}
+
+/* .l and .ld: YAML's plain (unquoted) scalars, coloured as strings like quoted ones. */
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2,
+.chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss,
+.chroma .l, .chroma .ld {
+  color: var(--code-string);
+}
+
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo {
+  color: var(--code-number);
+}
+
+.chroma .py, .chroma .nd {
+  color: var(--code-attr);
+}
+
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.chroma .gp,
+.chroma .ln,
+.chroma .lnt {
+  color: var(--muted);
+  user-select: none;
+}
+
+.chroma .gd {
+  color: var(--code-deleted);
+}
+
+.chroma .gh, .chroma .gu, .chroma .gs {
+  font-weight: 600;
+}
+
+.chroma .ge {
+  font-style: italic;
+}
+
+.prose :not(pre) > code {
+  background: var(--wash);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+
+.prs code {
+  font-size: 0.9em;
+}
+
+.prose table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  min-width: 20rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 1.25rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.prose th {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+}
+
+.prose td {
+  font-size: 0.95em;
+}
+
+/* Right-aligned columns are figures; set them in mono so the digits line up. */
+.prose td[style*="right"] {
+  font-family: var(--font-mono);
+}
+
+.prose td strong {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.repo {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+  font-size: var(--step--1);
+}
+
+.pager a {
+  display: grid;
+  text-decoration: none;
+}
+
+.pager .dir {
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.pager .next {
+  text-align: right;
+  margin-left: auto;
+}
+
+/* Open-source page: the sort control. A segmented control over native radios, so
+   Tab reaches the group and the arrow keys change the sort. */
+
+.contributions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+}
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.sort-label {
+  color: var(--muted);
+}
+
+.sort-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-s);
+}
+
+.sort label {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The radio covers its label, so the whole word is the target. */
+.sort input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Quiet text options, the chosen one marked like the current page in the header. */
+.sort label span {
+  padding: 0.25rem 0.125rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.sort input:hover + span {
+  color: var(--fg);
+}
+
+.sort input:checked + span {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.sort input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Pull request lists (open-source page and case studies) */
+
+.prs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.prs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-s);
+  align-items: baseline;
+}
+
+.prs a {
+  color: var(--fg);
+  text-decoration-color: var(--rule);
+}
+
+.prs a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.prs time {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.projects {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xs);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.project:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Each row moves to its new place when the sort changes (sort.js starts a view
+   transition); browsers without match-element just redraw. */
+@media (prefers-reduced-motion: no-preference) {
+  .project {
+    view-transition-name: match-element;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 220ms;
+  }
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3xs) var(--space-s);
+}
+
+.project-head h2 {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.project-head h2 a {
+  text-decoration: none;
+}
+
+.project-head h2 a:hover {
+  text-decoration: underline;
+}
+
+.project-meta {
+  display: flex;
+  gap: var(--space-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The figure the list is sorted by reads in full text colour, so the order is
+   legible at a glance: the PR count, the stars, or the newest merge date. */
+.projects[data-sort="stars"] .meta-stars,
+.projects[data-sort="prs"] .meta-prs,
+.projects[data-sort="recent"] .prs li:first-child time {
+  color: var(--fg);
+}
+
+.project-desc {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+.source-note {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Phones */
+
+@media (max-width: 36rem) {
+  .site-header {
+    padding-block: var(--space-m) var(--space-l);
+  }
+
+  .intro h1,
+  .case-head h1 {
+    font-size: var(--step-2);
+  }
+
+  .catalog-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalog-row .figure {
+    justify-items: start;
+    text-align: left;
+    display: flex;
+    gap: var(--space-2xs);
+    align-items: baseline;
+    margin-top: var(--space-3xs);
+  }
+
+  .prs li,
+  .timeline li,
+  .period {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a {
+    transition: color 120ms ease, text-decoration-color 120ms ease;
+  }
+}

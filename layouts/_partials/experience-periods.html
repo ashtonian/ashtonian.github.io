@@ -1,0 +1,12 @@
+{{- /* Returns the experience page's periods, failing the build when one lacks a
+       field: the home outline and the experience page both read them from here. */ -}}
+{{- $periods := .Params.periods -}}
+{{- if not $periods -}}
+  {{- errorf "%s: no periods" .File.Path -}}
+{{- end -}}
+{{- range $periods -}}
+  {{- if not (and .years .company .heading .summary .detail .areas) -}}
+    {{- errorf "%s: each period needs years, company, heading, summary, detail and areas: %v" $.File.Path . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $periods -}}

@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ $total := partial "upstream-total.html" . }}
+<header class="case-head">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ $total.prs }} merged pull requests across {{ $total.projects }} projects.</p>
+</header>
+
+<section class="contributions" aria-label="Contributions by project">
+  {{- /* Each option sorts by the data attribute its value names, in its direction; ties
+         keep the server's order (most stars first). The checked option is that server
+         order, so the page reads the same without JavaScript, where the control isn't
+         shown. sort.js reads everything from this markup. */}}
+  <div class="sort js-only" role="radiogroup" aria-labelledby="sort-label" aria-controls="contributions">
+    <span id="sort-label" class="sort-label">Sort by</span>
+    <div class="sort-options">
+      <label><input type="radio" name="sort" value="stars" data-direction="desc" data-status="Most-starred projects first" checked><span>Stars</span></label>
+      <label><input type="radio" name="sort" value="recent" data-direction="desc" data-status="Most recent contribution first"><span>Recent</span></label>
+      <label><input type="radio" name="sort" value="prs" data-direction="desc" data-status="Most pull requests first"><span>PRs</span></label>
+      <label><input type="radio" name="sort" value="name" data-direction="asc" data-status="By name, A to Z"><span>Name</span></label>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status" id="sort-status"></p>
+
+  <ol class="projects" id="contributions" data-sort="stars">
+    {{- range partial "upstream-projects.html" . }}
+    {{- $prs := sort .prs "merged" "desc" }}
+    {{- $count := len $prs }}
+    <li class="project" data-stars="{{ .stars }}" data-recent="{{ (index $prs 0).merged }}" data-prs="{{ $count }}" data-name="{{ .repo }}">
+      <div class="project-head">
+        <h2><a href="{{ .url }}">{{ .repo }}</a></h2>
+        <p class="project-meta">
+          <span class="meta-prs">{{ $count }} {{ cond (eq $count 1) "PR" "PRs" }}</span>
+          <span class="meta-stars">{{ lang.FormatNumberCustom 0 .stars }} stars</span>
+        </p>
+      </div>
+      {{- /* GitHub descriptions often carry emoji shortcodes such as :100:. */ -}}
+      {{ with .description | replaceRE `:[a-z0-9_+-]+:` "" | strings.TrimSpace }}<p class="project-desc">{{ . }}</p>{{ end }}
+      {{ partial "pr-list.html" $prs }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{ $sortScript := resources.Get "js/sort.js" | minify }}
+<script>{{ $sortScript.Content | safeJS }}</script>
+
+<p class="source-note">From GitHub on {{ time.Format "2 January 2006" hugo.Data.upstream.generated }}: public pull requests merged into projects outside my own account and organisations. List entries, typo and docs-only fixes, housekeeping and dependency upgrades are left out.</p>
+{{ end }}

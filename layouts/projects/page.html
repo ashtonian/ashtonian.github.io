@@ -1,0 +1,43 @@
+{{ define "main" }}
+<article class="case">
+  <header class="case-head">
+    <p class="crumb"><a href="{{ .Parent.RelPermalink }}">Projects</a></p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .RawSummary }}</p>
+    <p class="case-meta">
+      {{- with .Params.stack }}<span>{{ . }}</span>{{ end }}
+      {{- with .Params.license }}<span>{{ . }}</span>{{ end }}
+      {{- with .Params.repo }}<a class="repo" href="{{ . }}">{{ strings.TrimPrefix "https://" . }}</a>{{ else }}{{ errorf "%s: no repo" $.File.Path }}{{ end -}}
+    </p>
+    {{ with .Params.facts }}
+    <dl class="facts">
+      {{ range . }}
+      <div><dt>{{ .label }}</dt><dd>{{ partial "fact-value.html" . }}</dd></div>
+      {{ end }}
+    </dl>
+    <p class="asof">As of {{ time.Format "2 January 2006" site.Params.figuresAsOf }}.</p>
+    {{ end }}
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+
+{{- /* Neighbours in the index's display order. */ -}}
+{{ $pages := partial "projects-ordered.html" .Parent }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ range $i, $p := $pages }}
+  {{ if eq $p $ }}
+    {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+    {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if or $prev $next }}
+<nav class="pager" aria-label="Projects">
+  {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}"><span class="dir">Previous</span>{{ .Title }}</a>{{ end }}
+  {{ with $next }}<a class="next" href="{{ .RelPermalink }}"><span class="dir">Next</span>{{ .Title }}</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

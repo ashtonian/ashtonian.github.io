@@ -1,0 +1,5 @@
+{{- /* Runs in <head>, before the stylesheet applies. The "js" class lets controls that
+       need JavaScript (.js-only) render from the first frame, so they never shift the
+       page when they appear; a saved dark choice paints dark from the first frame.
+       Light is the default; nothing else is stored. */ -}}
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>

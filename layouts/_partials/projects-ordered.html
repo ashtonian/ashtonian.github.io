@@ -1,0 +1,15 @@
+{{- /* Context: the projects section page. Returns its pages in display order:
+       by the section's `groups`, then by weight within a group. A page whose
+       `group` is not one of the section's groups fails the build. */ -}}
+{{- $keys := slice -}}
+{{- range .Params.groups }}{{ $keys = $keys | append .key }}{{ end -}}
+{{- range .Pages -}}
+  {{- if not (in $keys .Params.group) -}}
+    {{- errorf "%s: group %q is not one of the projects section's groups %v" .File.Path .Params.group $keys -}}
+  {{- end -}}
+{{- end -}}
+{{- $ordered := slice -}}
+{{- range $keys -}}
+  {{- range (where $.Pages "Params.group" .).ByWeight }}{{ $ordered = $ordered | append . }}{{ end -}}
+{{- end -}}
+{{- return $ordered -}}

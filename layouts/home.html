@@ -1,0 +1,78 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ .Params.lede }}</h1>
+  <p class="meta">{{ site.Params.location }}</p>
+</section>
+
+{{ $projects := site.GetPage "/projects" }}
+{{ $ordered := partial "projects-ordered.html" $projects }}
+<section aria-labelledby="selected-heading">
+  <h2 id="selected-heading" class="label">Selected projects</h2>
+  {{ partial "project-list.html" (where $ordered "Params.selected" true) }}
+</section>
+
+{{ with .Params.principles }}
+<section aria-labelledby="how-heading">
+  <h2 id="how-heading" class="label">How I work</h2>
+  <ul class="principles">
+    {{ range . }}
+    <li>
+      <span>{{ .text }}</span>
+      {{ with .evidence }}
+      <span class="evidence">
+        {{- range $i, $e := . }}
+          {{- if $i }}, {{ end }}
+          {{- with $e.page }}
+            {{- with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ errorf "home principles: no page at %q" $e.page }}{{ end }}
+          {{- else }}<a href="{{ $e.url }}">{{ $e.name }}</a>
+          {{- end }}
+        {{- end -}}
+      </span>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ with site.GetPage "/experience" }}
+<section aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="label">Experience</h2>
+  <ol class="timeline">
+    {{ range partial "experience-periods.html" . }}
+    <li><span class="years">{{ .years }}</span><span>{{ .heading }}. {{ .summary }}</span></li>
+    {{ end }}
+  </ol>
+  <p class="more"><a href="{{ .RelPermalink }}">Each period in more depth</a></p>
+</section>
+{{ end }}
+
+{{ with site.GetPage "/open-source" }}
+{{ $total := partial "upstream-total.html" . }}
+{{ $shown := partial "upstream-projects.html" . }}
+{{ $names := slice }}
+{{ range $.Params.featured }}
+  {{ if not (where $shown "repo" .repo) }}
+    {{ errorf "home featured: %q has no shown pull requests in data/upstream.json" .repo }}
+  {{ end }}
+  {{ $names = $names | append .name }}
+{{ end }}
+<section aria-labelledby="oss-heading">
+  <h2 id="oss-heading" class="label">Open source</h2>
+  <p class="oss-lede"><span class="num">{{ $total.prs }}</span> merged pull requests across {{ $total.projects }} projects, including {{ delimit $names ", " ", and " }}.</p>
+  <p class="more"><a href="{{ .RelPermalink }}">All contributions</a></p>
+</section>
+{{ end }}
+
+{{ with where $ordered "Params.selected" "ne" true }}
+<section aria-labelledby="also-heading">
+  <h2 id="also-heading" class="label">Also built</h2>
+  <ul class="also">
+    {{ range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span>{{ .Params.tagline }}</span></li>
+    {{ end }}
+  </ul>
+  <p class="more"><a href="{{ $projects.RelPermalink }}">All projects</a></p>
+</section>
+{{ end }}
+{{ end }}

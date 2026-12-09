@@ -1,0 +1,41 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{ partial "title.html" . }}
+{{- $description := or .RawSummary site.Params.description }}
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else }}article{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="theme-color" content="#f7f9f9">
+{{ partial "head-init.html" . }}
+{{- if ne hugo.Environment "artifact" }}
+{{- range where site.Params.fonts "preload" true }}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ (resources.Get .file | fingerprint).RelPermalink }}">
+{{- end }}
+{{- end }}
+{{ partial "styles.html" . }}
+{{- /* Structured data for search results: on the home page the site's name (Google
+       shows it beside results) and the person it belongs to; on every other page its
+       breadcrumb trail. */}}
+{{- if .IsHome }}
+{{- $site := dict "@type" "WebSite" "name" site.Title "url" site.Home.Permalink }}
+{{- $person := dict
+  "@type" "Person"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "description" site.Params.description
+  "sameAs" (slice site.Params.github site.Params.linkedin) }}
+{{- $graph := dict "@context" "https://schema.org" "@graph" (slice $site $person) }}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{- else if ne .Kind "404" }}
+{{- $trail := slice }}
+{{- range $i, $p := .Ancestors.Reverse | append . }}
+  {{- $name := cond $p.IsHome site.Title $p.Title }}
+  {{- $trail = $trail | append (dict "@type" "ListItem" "position" (add $i 1) "name" $name "item" $p.Permalink) }}
+{{- end }}
+{{- $breadcrumbs := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $trail }}
+<script type="application/ld+json">{{ $breadcrumbs | jsonify | safeJS }}</script>
+{{- end }}

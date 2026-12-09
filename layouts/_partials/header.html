@@ -1,0 +1,13 @@
+<header class="wrap site-header">
+  <a class="name" href="{{ partial "home-href.html" . }}">{{ site.Title }}</a>
+  <div class="header-end">
+  <nav class="site-nav" aria-label="Main">
+    {{- $page := . }}
+    {{- range site.Menus.main }}
+    {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}
+    <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  {{ partial "theme-toggle.html" . }}
+  </div>
+</header>

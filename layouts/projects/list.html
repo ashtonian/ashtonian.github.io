@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $ordered := partial "projects-ordered.html" . -}}
+<section class="case-head">
+  <h1>{{ .Title }}</h1>
+</section>
+{{ range .Params.groups }}
+{{ $group := .key }}
+{{ $title := .title }}
+{{ with where $ordered "Params.group" $group }}
+<section aria-labelledby="group-{{ $group }}">
+  <h2 id="group-{{ $group }}" class="label">{{ $title }}</h2>
+  {{ partial "project-list.html" . }}
+</section>
+{{ end }}
+{{ end }}
+{{ end }}

@@ -1,0 +1,10 @@
+<footer class="wrap site-footer">
+  <p class="contact">
+    {{- /* email_off stops Cloudflare's Email Obfuscation from swapping the address
+           for "[email protected]" plus a decoding script. */}}
+    {{ "<!--email_off-->" | safeHTML }}<a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>{{ "<!--/email_off-->" | safeHTML }}
+    <a class="icon-link" href="{{ site.Params.github }}" aria-label="GitHub" title="GitHub">{{ partial "icons/github.html" . }}</a>
+    <a class="icon-link" href="{{ site.Params.linkedin }}" aria-label="LinkedIn" title="LinkedIn">{{ partial "icons/linkedin.html" . }}</a>
+  </p>
+  <p>Figures as of {{ time.Format "January 2006" site.Params.figuresAsOf }}.</p>
+</footer>

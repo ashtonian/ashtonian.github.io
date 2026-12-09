@@ -1,0 +1,22 @@
+{{- /* Wires the header's theme toggle: flips data-theme on <html>, remembers the
+       choice, and keeps the browser UI colour in step with the page background. */ -}}
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.querySelector(".theme-toggle");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  if (!button) return;
+  function apply(dark) {
+    if (dark) root.dataset.theme = "dark";
+    else delete root.dataset.theme;
+    button.setAttribute("aria-pressed", String(dark));
+    if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+  }
+  apply(root.dataset.theme === "dark");
+  button.addEventListener("click", function () {
+    var dark = root.dataset.theme !== "dark";
+    apply(dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+})();
+</script>

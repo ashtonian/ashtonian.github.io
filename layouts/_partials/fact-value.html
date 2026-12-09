@@ -1,0 +1,26 @@
+{{- /* Context: a figure from a project page's front matter (an entry of `facts`, or
+       `headline`). Returns its `value`, or, given `upstream: merged` or
+       `upstream: open` and `repos`, the number of shown pull requests in that state
+       across those repositories, counted from the same data the lists render. */ -}}
+{{- if isset . "value" }}
+  {{- return (string .value) }}
+{{- end }}
+{{- $state := .upstream }}
+{{- if not (in (slice "merged" "open") $state) }}
+  {{- errorf "figure %q: set value, or upstream (merged or open) with repos" .label }}
+{{- end }}
+{{- $projects := partial "upstream-projects.html" . }}
+{{- $count := 0 }}
+{{- range .repos }}
+  {{- $match := where $projects "repo" . }}
+  {{- if not $match }}
+    {{- errorf "figure: %q has no shown pull requests in data/upstream.json" . }}
+  {{- end }}
+  {{- $project := index $match 0 }}
+  {{- if eq $state "merged" }}
+    {{- $count = add $count (len $project.prs) }}
+  {{- else }}
+    {{- $count = add $count (len $project.open) }}
+  {{- end }}
+{{- end }}
+{{- return (string $count) }}
