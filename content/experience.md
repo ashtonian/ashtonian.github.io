@@ -1,7 +1,7 @@
 ---
 title: Experience
 layout: experience
-summary: The kinds of systems I have built and run, newest first.
+summary: Edge Kubernetes fleets, device messaging and multi-tenant IoT platforms I have built and run since 2013.
 # One entry per period, newest first: years, the company, a heading, one abstract
 # line, a short paragraph on the work and the areas it covered. The page runs the
 # line and paragraph together; the home page shows the years, heading and line.
@@ -18,7 +18,7 @@ periods:
     company: Julep Technology
     heading: Independent consulting
     summary: Multi-tenant IoT platforms for industrial and commercial clients, from device ingestion to cloud infrastructure.
-    detail: Working on my own, I designed, built and ran platforms that take in data from battery-powered field devices, apply rules and alerts to it, and serve each client under its own brand.
+    detail: Working on my own, I ran and extended platforms that take in data from battery-powered field devices, apply rules and alerts to it, and serve each client under its own brand.
     areas: [Device ingestion, Multi-tenant platforms, Alerting, Cloud infrastructure]
   - years: 2017–2018
     company: Meshify (HSB, part of Munich Re)

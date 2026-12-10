@@ -1,6 +1,6 @@
 ---
 title: Projects
-summary: Libraries and tools I build and maintain. Each page says what the project solves, shows how to use it, and says where it fits and where it doesn't.
+summary: Go libraries and tools I build and maintain, including an MQTT v5 client, typed configuration, HTTP client layers and Kubernetes fleet delivery.
 aliases: [/work/]
 # Display order on this page, the home page and each project's pager.
 # Every project page sets `group` to one of these keys.
