@@ -28,7 +28,9 @@
   --step-2: 1.625rem;
   --step-3: 2rem;
 
-  --measure: 44rem;
+  /* The page frame holds code, tables and lists; running text keeps a reading measure inside it. */
+  --measure: 52rem;
+  --measure-text: 40rem;
 
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
@@ -67,7 +69,9 @@
   box-sizing: border-box;
 }
 
+/* 16px up to 1200px wide, growing to 18px at 1600px, so the column keeps its share of a laptop screen. */
 html {
+  font-size: clamp(1rem, 0.625rem + 0.5vw, 1.125rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -382,6 +386,7 @@ main {
   display: grid;
   gap: var(--space-3xs);
   min-width: 0;
+  max-width: var(--measure-text);
 }
 
 .catalog-name {
@@ -422,7 +427,7 @@ main {
   padding: 0;
   display: grid;
   gap: var(--space-s);
-  max-width: 38rem;
+  max-width: var(--measure-text);
 }
 
 .principles li {
@@ -472,7 +477,7 @@ main {
   padding: 0;
   display: grid;
   gap: var(--space-xs);
-  max-width: 38rem;
+  max-width: var(--measure-text);
 }
 
 .timeline li {
@@ -501,7 +506,6 @@ main {
   padding: 0;
   display: grid;
   gap: var(--space-l);
-  max-width: 46rem;
 }
 
 .period {
@@ -521,7 +525,7 @@ main {
 
 .period-body {
   min-width: 0;
-  max-width: 38rem;
+  max-width: var(--measure-text);
 }
 
 .period-body > * + * {
@@ -605,6 +609,7 @@ main {
 }
 
 .lead {
+  max-width: var(--measure-text);
   font-size: var(--step-1);
   line-height: 1.45;
   color: var(--muted);
@@ -644,8 +649,16 @@ main {
 }
 
 .prose {
-  max-width: 40rem;
   min-width: 0;
+}
+
+.prose > * {
+  max-width: var(--measure-text);
+}
+
+/* Code, tables and the pull-request list use the whole frame. */
+.prose > :is(.highlight, .table-wrap, .prs) {
+  max-width: none;
 }
 
 .prose > * + * {
