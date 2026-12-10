@@ -8,7 +8,7 @@ principles:
   - text: Make failure explicit. Validate before applying, fail closed, change all or nothing.
     evidence:
       - page: /projects/argo-fleet
-      - page: /projects/config
+      - page: /projects/pkg
   - text: Fix problems where they live, upstream when that is where the bug is.
     evidence:
       - page: /projects/vernemq
