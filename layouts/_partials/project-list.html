@@ -1,7 +1,7 @@
-{{- /* Context: a list of project pages. One row per project: words on the left,
-       the figure that backs them on the right when the project has one. The name
-       links to the project's page on this site and its link covers the row; the
-       repository has its own link, so a reader can tell the two destinations apart. */ -}}
+{{- /* Context: a list of project pages. One row per project: its name, its one-line
+       summary, and its two links. The name links to the project's page on this site and
+       its link covers the row; the repository has its own link, so a reader can tell
+       the two destinations apart. */ -}}
 <ol class="catalog">
   {{- range $page := . }}
   <li class="catalog-row">
@@ -9,12 +9,6 @@
       <a class="catalog-name" href="{{ .RelPermalink }}">{{ .Title }}</a>
       <span class="catalog-sum">{{ .Params.tagline }}</span>
     </div>
-    {{- with .Params.headline }}
-    <div class="figure">
-      <span class="figure-value">{{ partial "fact-value.html" . }}</span>
-      <span class="figure-label">{{ .label }}</span>
-    </div>
-    {{- end }}
     <p class="catalog-links">
       <span class="catalog-cue">Overview and examples<span aria-hidden="true"> →</span></span>
       {{- with .Params.repo }}

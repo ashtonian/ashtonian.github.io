@@ -1,4 +1,4 @@
-/* Layout: one reading column; each work entry is a two-track row (words | the figure that backs them) that stacks on phones.
+/* Layout: one reading column; dated rows (experience periods, the timeline, pull-request lists) give the date its own track and stack on phones.
    Rhythm: section to section --space-xl; above a heading --space-l; block to block --space-s;
    heading or label to its own content closer than to anything else. */
 :root {
@@ -315,27 +315,6 @@ main {
   margin-bottom: var(--space-s);
 }
 
-.figure {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  display: grid;
-  justify-items: end;
-  align-content: start;
-  text-align: right;
-}
-
-.figure-value {
-  font-weight: 500;
-  color: var(--fg);
-  font-size: var(--step-0);
-  line-height: 1.4;
-}
-
-.figure-label {
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-
 /* Home */
 
 .intro {
@@ -369,8 +348,8 @@ main {
 .catalog-row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-3xs) var(--space-l);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xs);
   padding-block: var(--space-s);
 }
 
@@ -415,7 +394,6 @@ main {
 }
 
 .catalog-links {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3xs) var(--space-m);
@@ -1070,19 +1048,6 @@ main {
   .intro h1,
   .case-head h1 {
     font-size: var(--step-2);
-  }
-
-  .catalog-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .catalog-row .figure {
-    justify-items: start;
-    text-align: left;
-    display: flex;
-    gap: var(--space-2xs);
-    align-items: baseline;
-    margin-top: var(--space-3xs);
   }
 
   .prs li,

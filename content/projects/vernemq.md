@@ -8,10 +8,6 @@ aliases: [/work/vernemq/]
 tagline: Cluster fixes merged into an Erlang/OTP broker, and a chaos suite for testing them.
 summary: Fixes contributed to VerneMQ, the Erlang/OTP MQTT broker, and a benchmark and chaos suite for testing its clusters under failure.
 # Merged and open counts come from data/upstream.json, as the lists below do.
-headline:
-  upstream: merged
-  repos: [vernemq/vernemq, vernemq/docker-vernemq]
-  label: PRs merged upstream
 facts:
   - label: Merged upstream
     upstream: merged

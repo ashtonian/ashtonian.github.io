@@ -1,7 +1,7 @@
 {{- /* The one place that applies data/upstream_exclude.yaml: returns the projects
        from data/upstream.json with excluded PRs removed from both their merged (prs)
        and open lists, and projects left with no merged PRs dropped. Every list, total
-       and project figure on the site reads from this. */ -}}
+       and project fact on the site reads from this. */ -}}
 {{- $excluded := slice }}
 {{- range hugo.Data.upstream_exclude }}
   {{- $excluded = $excluded | append .url }}

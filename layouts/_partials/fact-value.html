@@ -1,5 +1,5 @@
-{{- /* Context: a figure from a project page's front matter (an entry of `facts`, or
-       `headline`). Returns its `value`, or, given `upstream: merged` or
+{{- /* Context: a fact from a project page's front matter (an entry of `facts`).
+       Returns its `value`, or, given `upstream: merged` or
        `upstream: open` and `repos`, the number of shown pull requests in that state
        across those repositories, counted from the same data the lists render. */ -}}
 {{- if isset . "value" }}

@@ -8,9 +8,6 @@ license: Apache-2.0
 aliases: [/work/mqttv5/]
 tagline: A complete MQTT v5 client for Go, with failover, fan-out and durable delivery across brokers.
 summary: A complete MQTT v5 client for Go. Reconnects, session resumption and durable publishing are built in, and three composable patterns span many brokers. Standard library only at its core.
-headline:
-  value: "3"
-  label: multi-broker patterns
 facts:
   - label: Multi-broker patterns
     value: "3"

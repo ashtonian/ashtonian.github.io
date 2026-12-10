@@ -7,9 +7,6 @@ stack: Argo CD · Kustomize · Shell
 aliases: [/work/argo-fleet/]
 tagline: Four ways to deliver one Git repository to a Kubernetes fleet, weighed up to 10,000 clusters.
 summary: Four ways to run the same applications across a fleet of Kubernetes clusters from one Git repository, weighed for one cluster, a few hundred and ten thousand.
-headline:
-  value: 1 → 10,000
-  label: clusters modelled
 facts:
   - label: Approaches, runnable
     value: "4"
