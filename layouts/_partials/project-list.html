@@ -1,20 +1,26 @@
 {{- /* Context: a list of project pages. One row per project: words on the left,
-       the figure that backs them on the right when the project has one. */ -}}
+       the figure that backs them on the right when the project has one. The name
+       links to the project's page on this site and its link covers the row; the
+       repository has its own link, so a reader can tell the two destinations apart. */ -}}
 <ol class="catalog">
-  {{- range . }}
-  <li>
-    <a class="catalog-row" href="{{ .RelPermalink }}">
-      <div class="catalog-text">
-        <span class="catalog-name">{{ .Title }}</span>
-        <span class="catalog-sum">{{ .Params.tagline }}</span>
-      </div>
-      {{- with .Params.headline }}
-      <div class="figure">
-        <span class="figure-value">{{ partial "fact-value.html" . }}</span>
-        <span class="figure-label">{{ .label }}</span>
-      </div>
-      {{- end }}
-    </a>
+  {{- range $page := . }}
+  <li class="catalog-row">
+    <div class="catalog-text">
+      <a class="catalog-name" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="catalog-sum">{{ .Params.tagline }}</span>
+    </div>
+    {{- with .Params.headline }}
+    <div class="figure">
+      <span class="figure-value">{{ partial "fact-value.html" . }}</span>
+      <span class="figure-label">{{ .label }}</span>
+    </div>
+    {{- end }}
+    <p class="catalog-links">
+      <span class="catalog-cue">Overview and examples<span aria-hidden="true"> →</span></span>
+      {{- with .Params.repo }}
+      <a class="catalog-repo" href="{{ . }}">GitHub<span class="visually-hidden"> repository for {{ $page.Title }}</span><span aria-hidden="true"> ↗</span></a>
+      {{- else }}{{ errorf "%s: no repo" $page.File.Path }}{{ end }}
+    </p>
   </li>
   {{- end }}
 </ol>
