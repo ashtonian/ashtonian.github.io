@@ -18,7 +18,7 @@ periods:
     company: Julep Technology
     heading: Independent consulting
     summary: Multi-tenant IoT platforms for industrial and commercial clients, from device ingestion to cloud infrastructure.
-    detail: Working on my own, I ran and extended platforms that take in data from battery-powered field devices, apply rules and alerts to it, and serve each client under its own brand.
+    detail: Through my own consultancy, I ran and extended platforms that take in data from battery-powered field devices, apply rules and alerts to it, and serve each client under its own brand.
     areas: [Device ingestion, Multi-tenant platforms, Alerting, Cloud infrastructure]
   - years: 2017–2018
     company: Meshify (HSB, part of Munich Re)
