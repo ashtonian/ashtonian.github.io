@@ -1,6 +1,6 @@
 ---
 title: Ashton Kinslow
-lede: I design and build distributed systems in Go, from device messaging and brokers to the Kubernetes fleets they run on.
+lede: I design and build distributed systems in Go, from message brokers and pipelines to the Kubernetes fleets they run on.
 principles:
   - text: Measure before changing anything. Profiles, benchmarks and conformance suites decide, not intuition.
     evidence:
