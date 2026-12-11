@@ -1,6 +1,6 @@
 # ashtonkinslow.com
 
-Source for [www.ashtonkinslow.com](https://www.ashtonkinslow.com): a short profile page, a projects section (a brief per library and tool: what it solves, how to use it, where it fits) and a list of merged open-source contributions. Built with [Hugo](https://gohugo.io), no theme and two small inline scripts (the dark-theme toggle and the open-source page's sort), deployed to GitHub Pages by GitHub Actions.
+Source for [www.ashtonkinslow.com](https://www.ashtonkinslow.com): a short profile page, a projects section (a brief per library and tool: what it solves, how to use it, where it fits), a list of merged open-source contributions and an essay on how I work with coding agents. Built with [Hugo](https://gohugo.io), no theme and two small inline scripts (the dark-theme toggle and the open-source page's sort), deployed to GitHub Pages by GitHub Actions.
 
 ## Build, run, test
 
@@ -40,9 +40,10 @@ All in `config/_default/hugo.toml`.
 | Path | Holds |
 |---|---|
 | `content/_index.md` | Home lede, `principles` (each with `evidence`: a page ref or a name and URL; an unknown page ref fails the build), `featured` (the projects named in the home page's open-source line, each a `repo` and display `name`; one with no shown merged PRs fails the build) and the `also` list |
-| `content/projects/_index.md` | Projects index: `summary` (the meta and Open Graph description only; the page shows no lead) and `groups` (each a `key` and a `title`), which set the display order on the index, the home page and every pager. `aliases` keeps the old `/work/` address working, and sends the retired `dotfiles`, `gitstead`, `go-ci-actions` and `ci` project pages here |
+| `content/projects/_index.md` | Projects index: `summary` (the meta and Open Graph description only; the page shows no lead) and `groups` (each a `key` and a `title`), which set the display order on the index, the home page and every pager. `aliases` keeps the old `/work/` address working, and sends the retired `go-ci-actions` and `ci` project pages here |
 | `content/projects/*.md` | One page per project. Front matter: `group` (one of the index's keys; any other fails the build), `weight` (order within the group), `tagline` (the one-line summary in lists), `summary` (the lead), `repo` (required), `stack` and `license` (the line under the lead; leave `license` out when the repository has none), `selected: true` (listed under the home page's Selected projects; the rest appear under Also built), `facts` (the figures on the project's page), `aliases` (old addresses). Body sections, in order: What it solves, Use it, Good at, Not for, then any longer write-up. A fact (a `facts` entry) has a `label` and either a literal `value` or `upstream: merged` / `upstream: open` with `repos`, which counts that state's shown PRs in those repositories from `data/upstream.json` |
 | `content/experience.md` | Page rendered by `layouts/experience.html`, first in the header. Its `summary` is the meta and Open Graph description only; the page shows no lead. `periods`, newest first, each a `years` span, the `company`, a `heading`, a one-line `summary`, a short `detail` paragraph and an `areas` list. Kept abstract: no titles, clients, figures or specific results, which the résumé carries. The home page's Experience outline shows each period's years, heading and summary from the same list. A missing field fails the build (`layouts/_partials/experience-periods.html`) |
+| `content/working-with-agents.md` | The essay on working with coding agents, rendered by `layouts/page.html` (any top-level page without a layout of its own uses it). Its `summary` is the lead; `aliases` redirects the retired dotfiles and gitstead project pages here. The home page's last principle links to it |
 | `content/open-source.md` | Page rendered by `layouts/open-source.html`: every shown project with its merged PRs, newest first, sortable by stars (the default and the order without JavaScript), most recent merge, PR count or name. The sort options and their directions are in the template; `assets/js/sort.js` only applies them, and keeps a non-default choice in `?sort=` so a sorted view can be linked |
 | `data/upstream.json` | Public pull requests in repositories outside this account and its organisations, merged (`prs`) and open (`open`), from `make upstream` |
 | `data/upstream_exclude.yaml` | Pull requests hidden from the site, each with a reason: list entries, typo fixes, docs- or example-only edits, housekeeping, dependency upgrades |
@@ -112,6 +113,7 @@ data/                         upstream.json (generated), upstream_exclude.yaml (
 scripts/update-upstream.sh    regenerates data/upstream.json
 layouts/baseof.html           document shell (fragment mode for the preview build's root page)
 layouts/home.html             home
+layouts/page.html             plain pages: the agents essay
 layouts/projects/list.html    projects index, grouped
 layouts/projects/page.html    project page and its pager
 layouts/open-source.html      contributions
