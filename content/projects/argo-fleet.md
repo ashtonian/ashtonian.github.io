@@ -3,8 +3,8 @@ title: argo-fleet
 weight: 20
 group: tools
 selected: true
-stack: Argo CD · Kustomize · Shell
-aliases: [/work/argo-fleet/]
+stack: Argo CD · Kustomize · Shell · Go (charmap)
+aliases: [/work/argo-fleet/, /projects/charmap/]
 tagline: Four ways to deliver one Git repository to a Kubernetes fleet, weighed up to 10,000 clusters.
 summary: Four ways to run the same applications across a fleet of Kubernetes clusters from one Git repository, weighed for one cluster, a few hundred and ten thousand.
 facts:
@@ -65,7 +65,7 @@ kind delete cluster --name fleet
 
 ## Approach
 
-- Four runnable approaches built on ApplicationSets: overlay, matrix, lovely with charmap, and native Kustomize.
+- Four runnable approaches built on ApplicationSets: overlay, matrix, lovely with [charmap](#charmap), and native Kustomize.
 - Each is weighed at three fleet sizes, assuming 20 base applications and two addons per cluster.
 - CI installs the lovely and native approaches into kind clusters, with External Secrets delivering each cluster's identity, and validates the overlay and matrix manifests against Argo CD's schemas.
 
@@ -90,3 +90,34 @@ These figures are worked out from the stated assumptions, not measured on a runn
 - Dropping in as is. The example workloads are placeholders, and adopting a pattern means pointing its repository URL and label domain at your own.
 - Argo CD versions it hasn't been tested on. CI runs Argo CD 3.5.4 on Kubernetes 1.36; the overlay and matrix approaches are validated against schemas but not installed.
 - Secrets as fleet values. Identity values are visible in Application specs and Argo CD's UI.
+
+## charmap
+
+[charmap](https://github.com/ashtonian/charmap) is the tool behind the lovely approach. A fleet runs the same manifests with a few values that differ per cluster: a site number, a region, a cluster name, an endpoint. Those values already live in the cluster, in a ConfigMap or Secret written when it was provisioned or kept current by External Secrets. charmap runs inside Argo CD's config management plugin, ahead of [argocd-lovely-plugin](https://github.com/crumbhole/argocd-lovely-plugin), and fills `<::KEY::>` tokens with the cluster's own values before Kustomize or Helm render, so adding a cluster or a value changes nothing in Git.
+
+Substitution is all or nothing. A value nobody named is an error with its file, line and column, and nothing is written:
+
+```console
+$ CLUSTER_NAME=edge-0412 charmap render --dir manifests \
+    --set GROUP=us-east
+manifests/configmap.yaml:7:12: no value for CLUSTER_NAME
+$ echo $?
+1
+```
+
+In the plugin, `set -e` stops the render there instead of shipping the unreplaced tokens:
+
+```yaml
+generate:
+  command: [bash, -c]
+  args:
+    - |
+      set -euo pipefail
+      # Applications must not configure the pipeline.
+      while IFS= read -r name; do unset "$name"; done < <(compgen -e | grep '^ARGOCD_ENV_' || true)
+      : "${GROUP:?}" "${CLUSTER_NAME:?}"
+      charmap render --env GROUP --env CLUSTER_NAME
+      exec argocd-lovely-plugin
+```
+
+Values come from a ConfigMap or Secret mounted on the sidecar, the sidecar's own environment, or the Application spec, which an ApplicationSet fills from the cluster's registration Secret. Changed files are replaced by atomic rename, values never appear in output or errors, and the image is distroless and nonroot with SBOM and provenance attestations. It inserts values byte for byte, so structured data belongs in Helm values or Kustomize replacements instead. It installs with `go install github.com/ashtonian/charmap/v2@latest` or runs from the `docker.io/ashtonian/charmap` image.
