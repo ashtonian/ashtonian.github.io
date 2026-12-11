@@ -1,0 +1,30 @@
+{{- /* Matomo, in production builds only (not `hugo server`, not the artifact
+       preview). Beyond page views it records time on page (heartbeat), outlinks and
+       downloads, and uncaught JavaScript errors; a 404 is titled with its path and
+       referrer so missing pages group in the Page Titles report. The script loads
+       async from the tracker host and never blocks rendering. */ -}}
+{{- with site.Params.matomo }}
+{{- if hugo.IsProduction }}
+<script>
+var _paq = window._paq = window._paq || [];
+{{- if eq $.Kind "404" }}
+_paq.push(["setDocumentTitle", "404/URL = " + encodeURIComponent(location.pathname + location.search) + "/From = " + encodeURIComponent(document.referrer)]);
+{{- end }}
+_paq.push(["setDomains", ["*.{{ .domain }}"]]);
+_paq.push(["setCookieDomain", "*.{{ .domain }}"]);
+_paq.push(["enableJSErrorTracking"]);
+_paq.push(["enableHeartBeatTimer"]);
+_paq.push(["trackPageView"]);
+_paq.push(["enableLinkTracking"]);
+(function () {
+  var u = "https://{{ .trackerHost }}/";
+  _paq.push(["setTrackerUrl", u + "c"]);
+  _paq.push(["setSiteId", "{{ .siteId }}"]);
+  var g = document.createElement("script");
+  g.async = true;
+  g.src = u + "js/c.js";
+  document.head.appendChild(g);
+})();
+</script>
+{{- end }}
+{{- end }}

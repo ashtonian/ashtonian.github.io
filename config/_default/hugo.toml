@@ -15,6 +15,16 @@ enableRobotsTXT = true
   linkedin = "https://www.linkedin.com/in/ashtonkinslow"
   figuresAsOf = "2026-12-09"
 
+  # Visitor analytics: self-hosted Matomo, loaded only in production builds
+  # (layouts/_partials/analytics.html). The tracker serves its script and
+  # endpoint at neutral paths that the common blocklists do not list.
+  [params.matomo]
+    trackerHost = "t.m.ashtonkinslow.com"
+    siteId = 1
+    # Links between this domain's hosts count as internal, and the visitor
+    # cookie is shared across them.
+    domain = "ashtonkinslow.com"
+
   # Latin subsets from Fontsource (@fontsource-variable/ibm-plex-sans 5.3.0,
   # @fontsource/ibm-plex-mono 5.3.0), SIL OFL 1.1: assets/fonts/OFL.txt.
   [[params.fonts]]

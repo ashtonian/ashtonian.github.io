@@ -31,6 +31,9 @@ All in `config/_default/hugo.toml`.
 | `params.linkedin` | URL | LinkedIn profile | Footer link and JSON-LD `sameAs` |
 | `params.figuresAsOf` | date | `2026-12-09` | Date printed beside every figure; update it when the figures change or `data/upstream.json` is regenerated |
 | `params.fonts` | list | Plex Sans, Plex Mono 400/500 | Font files; `preload` marks the one preloaded |
+| `params.matomo.trackerHost` | host | `t.m.ashtonkinslow.com` | The self-hosted Matomo tracker the analytics script loads from and reports to; remove `params.matomo` to build without analytics |
+| `params.matomo.siteId` | integer | `1` | This site's ID in Matomo |
+| `params.matomo.domain` | domain | `ashtonkinslow.com` | Links between its hosts count as internal; the visitor cookie is set for it and its subdomains |
 | `menus.main` | list | Experience, Projects, Open source | Header links, in `weight` order; each `pageRef` must name a page |
 
 `config/artifact/hugo.toml` overrides only what the preview build needs.
@@ -75,6 +78,7 @@ The workflow downloads the pinned Hugo release, verifies it against the release 
 | `make upstream` exits 1 | `gh auth status` | Log in with `gh auth login`, with the `read:org` scope |
 | Site serves GitHub's 404 for every page | Settings → Pages: source must be "GitHub Actions" and the custom domain `www.ashtonkinslow.com` | Restore both, then re-run the workflow |
 | Console shows `ERR_NAME_NOT_RESOLVED` for `static.cloudflareinsights.com` | DNS for that host on the visitor's network | A DNS or ad blocker refusing Cloudflare's analytics beacon; the page is unaffected |
+| Matomo records no visits | Devtools, Network tab, on the live site: `js/c.js` and `c` from the tracker host | `c.js` failing: the tracker host is down or does not resolve (check it in a browser). `c` answering 400: `params.matomo.siteId` names no site. `c` answering 204 proves only that the hit arrived, since Matomo answers 204 to the hits it drops too: check that the page's origin is one of site 1's URLs in home-ops' Matomo settings. A visitor's blocker refusing either request is expected; the page is unaffected |
 | Fonts fall back to system fonts | Browser devtools, Network tab | The fingerprinted font files are missing from the build; rebuild |
 | Theme toggle or the open-source sort missing | Is JavaScript blocked? Does `<html>` carry the `js` class (devtools, Elements)? | Controls marked `.js-only` show only once `head-init.html` adds `js`; restore its script in `head.html` and `head-fragment.html`, and fix any error the console logs |
 | Sort control shows but clicking does nothing | Devtools console on `/open-source/` | `assets/js/sort.js` stops silently if it can't find `#contributions`, the `.sort` group or `#sort-status`; restore the ids in `layouts/open-source.html` |
@@ -84,7 +88,7 @@ The workflow downloads the pinned Hugo release, verifies it against the release 
 
 ## Security and privacy
 
-The build sets no cookies and makes no third-party requests: fonts are self-hosted and the stylesheet is inlined. Cloudflare, in front of Pages, adds two things at its edge that are not in this repository: its Web Analytics beacon (a `static.cloudflareinsights.com` script, cookieless) in HTML served to browsers, and a `/cdn-cgi/speculation` prefetch rule. Both are zone settings in the Cloudflare dashboard (Web Analytics and Speed), and `curl` without browser headers does not see the beacon. The scripts are inline: the theme toggle on every page, which stores one `localStorage` key, `theme`, set only when a visitor clicks it, and the open-source sort, which stores nothing and keeps its choice in the URL. Without JavaScript the site renders light, in its default order, and neither control is shown. The only data the site publishes is already public on GitHub. The contributions data skips the account's own organisations and anything in the gitignored `.upstream-exclude`, and a newly appearing project stops the refresh until someone has looked at it, so a private organisation's name is never published by accident.
+Fonts are self-hosted and the stylesheet is inlined. Production builds load self-hosted Matomo from `t.m.ashtonkinslow.com` (`layouts/_partials/analytics.html`; `hugo server` and the preview build do not): an async script and a beacon to the same host. It sets first-party cookies on `ashtonkinslow.com` and its subdomains (`_pk_id` for 13 months, `_pk_ses` for 30 minutes, `_pk_ref` for 6 months), keeps visitors' full IP addresses, and does not honour Do Not Track; it records page views, time on page, outlinks, downloads, uncaught JavaScript errors, page-load timings, and the browser's screen resolution and client hints (brand and full version, platform and its version, device model). There is no consent banner and no opt-out control. Cloudflare, in front of Pages, adds two things at its edge that are not in this repository: its Web Analytics beacon (a `static.cloudflareinsights.com` script, cookieless) in HTML served to browsers, and a `/cdn-cgi/speculation` prefetch rule. Both are zone settings in the Cloudflare dashboard (Web Analytics and Speed), and `curl` without browser headers does not see the beacon. The scripts are inline: the theme toggle on every page, which stores one `localStorage` key, `theme`, set only when a visitor clicks it, and the open-source sort, which stores nothing and keeps its choice in the URL. Without JavaScript the site renders light, in its default order, and neither control is shown. The only data the site publishes is already public on GitHub. The contributions data skips the account's own organisations and anything in the gitignored `.upstream-exclude`, and a newly appearing project stops the refresh until someone has looked at it, so a private organisation's name is never published by accident.
 
 ## Design
 
@@ -121,6 +125,7 @@ layouts/_partials/            head, header, footer, styles, lists, totals, proje
 layouts/_partials/projects-ordered.html   the one display order of project pages; checks each page's group
 layouts/_partials/experience-periods.html   the experience periods for that page and the home outline; checks each period's fields
 layouts/_partials/head-init.html   in <head>, before paint: the js class and a saved dark theme
+layouts/_partials/analytics.html   Matomo tracking, production builds only
 layouts/_partials/theme-*.html   theme: toggle (header button), script (wiring)
 layouts/_partials/icons/      Bootstrap Icons as inline SVG
 layouts/_shortcodes/upstream.html
