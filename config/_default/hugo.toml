@@ -13,7 +13,7 @@ enableRobotsTXT = true
   email = "hello@ashtonkinslow.com"
   github = "https://github.com/ashtonian"
   linkedin = "https://www.linkedin.com/in/ashtonkinslow"
-  figuresAsOf = "2026-12-09"
+  figuresAsOf = "2026-12-13"
 
   # Visitor analytics: self-hosted Matomo, loaded only in production builds
   # (layouts/_partials/analytics.html). The tracker serves its script and
