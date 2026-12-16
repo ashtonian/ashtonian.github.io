@@ -119,10 +119,15 @@ jobs:
             data/upstream.json
             config/_default/hugo.toml
             README.md
-          commit-message: Refresh open-source contributions to ${{ needs.refresh.outputs.date }}
+          # GitHub holds duplicate pull_request runs from this bot for human approval.
+          # The refresh job already checked this tree, and Pages uses workflow_dispatch.
+          commit-message: |
+            Refresh open-source contributions to ${{ needs.refresh.outputs.date }}
+
+            [skip ci]
           title: Refresh open-source contributions to ${{ needs.refresh.outputs.date }}
           body: |
-            Updates merged and open PRs for projects already on the site. The Hugo build and internal link check passed.
+            Updates merged and open PRs for projects already on the site. The [refresh tests, Hugo build and link check](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) passed.
 
             The nightly workflow merges this PR only when the signed commit matches the site it tested.
 
