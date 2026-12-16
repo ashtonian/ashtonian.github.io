@@ -13,6 +13,9 @@ principles:
     evidence:
       - page: /projects/vernemq
       - page: /open-source
+  - text: Hold coding agents to the standard I would hold a team to. Written rules, evidence for every claim, and merges stay with me.
+    evidence:
+      - page: /working-with-agents
 # Named in the home page's open-source line, in this order. Each must have merged
 # pull requests shown in data/upstream.json, or the build fails.
 featured:
