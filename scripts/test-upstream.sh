@@ -5,7 +5,7 @@ set -euo pipefail
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/scripts" "$tmp/data" "$tmp/config/_default"
-cp scripts/{refresh,update}-upstream.sh "$tmp/scripts/"
+cp scripts/{refresh,update,merge}-upstream.sh "$tmp/scripts/"
 cd "$tmp"
 export PATH="$tmp:$PATH"
 export UPSTREAM_AUTHOR=example
@@ -20,6 +20,12 @@ case "$*" in
   *'search/issues '*'is:merged '*) cat merged.json ;;
   *'search/issues '*'is:open '*) echo '[{"total_count":0,"incomplete_results":false,"items":[]}]' ;;
   'api repos/public/project') cat repo.json ;;
+  'api repos/example/site/pulls/7') cat pr.json ;;
+  'api repos/example/site/commits/master --jq .sha') cat master ;;
+  'api repos/example/site/commits/'*) cat commit.json ;;
+  'api --method PUT repos/example/site/pulls/7/merge '*)
+    printf '%s\n' "$*" > merge-request
+    echo '{"merged":true,"sha":"merged"}' ;;
   *) echo "Unexpected request" >&2; exit 1 ;;
 esac
 API
@@ -65,13 +71,56 @@ jq -e '(.projects|length) == 1 and .projects[0].prs[0].title == "Updated"' data/
 date=$(jq -er .generated data/upstream.json)
 grep -Fq "$date" config/_default/hugo.toml
 grep -Fq "$date" README.md
-cp data/upstream.json pending.json
+cp data/upstream.json refreshed.json
+./scripts/refresh-upstream.sh --reviewed-only
+cmp refreshed.json data/upstream.json
 cp original.json data/upstream.json
-./scripts/refresh-upstream.sh --reviewed-only pending.json
-cmp original.json data/upstream.json
 
 for invalid in '.[0].incomplete_results = true' '.[0].total_count = 5' '.[0].items[0].html_url += "0"'; do
   jq "$invalid" changed.json >merged.json
   if ./scripts/refresh-upstream.sh --reviewed-only; then exit 1; fi
   cmp original.json data/upstream.json
 done
+
+# Only the signed snapshot produced from this run's base may reach the merge API.
+export GITHUB_REPOSITORY=example/site REFRESH_BRANCH=automation/upstream-refresh PR_NUMBER=7
+export GITHUB_SHA=1111111111111111111111111111111111111111
+export PR_HEAD=2222222222222222222222222222222222222222
+export CHECKED_TREE=3333333333333333333333333333333333333333
+echo "$GITHUB_SHA" >master
+jq -n '{
+  state:"open", draft:false, user:{login:"github-actions[bot]"}, commits:1,
+  base:{repo:{full_name:env.GITHUB_REPOSITORY},ref:"master",sha:env.GITHUB_SHA},
+  head:{repo:{full_name:env.GITHUB_REPOSITORY},ref:env.REFRESH_BRANCH,sha:env.PR_HEAD}
+}' >bot.json
+jq -n '{
+  author:{login:"github-actions[bot]"},parents:[{sha:env.GITHUB_SHA}],
+  commit:{verification:{verified:true},tree:{sha:env.CHECKED_TREE}}
+}' >signed.json
+
+expect_rejection() {
+  if ./scripts/merge-upstream.sh >merge.log 2>&1; then
+    echo "Unexpected merge for $1" >&2
+    exit 1
+  fi
+  test ! -e merge-request
+}
+
+cp signed.json commit.json
+for change in '.head.repo.full_name="other/site"' '.user.login="other"' '.draft=true' \
+              '.head.sha="replaced"' '.base.ref="other"' '.head.ref="other"' '.commits=2'; do
+  jq "$change" bot.json >pr.json
+  expect_rejection "$change"
+done
+cp bot.json pr.json
+for change in '.commit.verification.verified=false' '.author.login="other"' \
+              '.commit.tree.sha="extra-files"' '.parents[0].sha="different-base"'; do
+  jq "$change" signed.json >commit.json
+  expect_rejection "$change"
+done
+cp signed.json commit.json
+echo advanced >master
+expect_rejection 'master advanced'
+echo "$GITHUB_SHA" >master
+./scripts/merge-upstream.sh
+grep -Fxq "api --method PUT repos/example/site/pulls/7/merge -f sha=$PR_HEAD -f merge_method=merge" merge-request

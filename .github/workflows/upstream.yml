@@ -26,10 +26,14 @@ jobs:
     outputs:
       changed: ${{ steps.snapshot.outputs.changed }}
       date: ${{ steps.snapshot.outputs.date }}
+      tree: ${{ steps.snapshot.outputs.tree }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check contribution refresh
+        run: ./scripts/test-upstream.sh
 
       - name: Refresh reviewed projects
         id: snapshot
@@ -37,22 +41,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          pending=
           head=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f base=master -f head="$GITHUB_REPOSITORY_OWNER:$REFRESH_BRANCH" \
             --jq '.[0].head.sha // empty')
           if [[ -n "$head" ]]; then
-            # Read only the proposed data, never check out a PR branch.
+            # Preserve manual changes to an outstanding proposal.
             gh api "repos/$GITHUB_REPOSITORY/commits/$head" | jq -e \
               '.author.login == "github-actions[bot]" and .commit.verification.verified' >/dev/null
-            pending="$RUNNER_TEMP/pending.json"
-            gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/$GITHUB_REPOSITORY/contents/data/upstream.json?ref=$head" > "$pending"
           fi
-          ./scripts/refresh-upstream.sh --reviewed-only "$pending"
+          ./scripts/refresh-upstream.sh --reviewed-only
           if ! git diff --quiet -- data/upstream.json; then
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
-            echo "date=$(jq -er .generated data/upstream.json)" >> "$GITHUB_OUTPUT"
+            git add -- data/upstream.json config/_default/hugo.toml README.md
+            tree=$(git write-tree)
+            generated=$(jq -er .generated data/upstream.json)
+            {
+              echo "tree=$tree"
+              echo 'changed=true'
+              echo "date=$generated"
+            } >> "$GITHUB_OUTPUT"
           fi
 
       - uses: ./.github/actions/build-site
@@ -74,6 +80,9 @@ jobs:
     if: github.repository == 'ashtonian/ashtonian.github.io' && github.ref == 'refs/heads/master' && needs.refresh.outputs.changed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    outputs:
+      number: ${{ steps.pr.outputs.pull-request-number }}
+      head: ${{ steps.pr.outputs.pull-request-head-sha }}
     permissions:
       contents: write
       pull-requests: write
@@ -100,7 +109,8 @@ jobs:
           done
           git diff --check
 
-      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+      - id: pr
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           base: master
           branch: ${{ env.REFRESH_BRANCH }}
@@ -114,4 +124,37 @@ jobs:
           body: |
             Updates merged and open PRs for projects already on the site. The Hugo build and internal link check passed.
 
-            Review the new entries for housekeeping before merging. Exclusions belong in `data/upstream_exclude.yaml`.
+            The nightly workflow merges this PR only when the signed commit matches the site it tested.
+
+  merge:
+    needs: [refresh, propose]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Merge the exact snapshot tested on master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ needs.propose.outputs.number }}
+          PR_HEAD: ${{ needs.propose.outputs.head }}
+          CHECKED_TREE: ${{ needs.refresh.outputs.tree }}
+        run: ./scripts/merge-upstream.sh
+
+  publish:
+    needs: merge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      # A push made with GITHUB_TOKEN does not start the Pages push workflow.
+      - name: Deploy the merged site from master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=master
