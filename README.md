@@ -58,7 +58,9 @@ All in `config/_default/hugo.toml`.
 
 [Refresh open-source contributions](https://github.com/ashtonian/ashtonian.github.io/actions/workflows/upstream.yml) runs daily at 03:17 in `America/Chicago`. Use **Run workflow** on `master` to run it on demand. It checks merged and open PRs in the projects already listed in `data/upstream.json`. A first merge in another project needs a local review because the runner cannot see private organisation memberships or `.upstream-exclude`.
 
-When contributions change, the workflow runs the build and link check and opens or updates one PR from `automation/upstream-refresh`. It refreshes stars and descriptions along with the PRs. Changes to metadata or dates alone do not trigger a PR. The run also skips a snapshot already proposed by the bot. Review new entries for housekeeping before merging. GitHub may require **Approve workflows** on a bot-created PR to start the separate PR checks.
+When contributions change, the workflow runs the refresh tests, Hugo build and link check on the proposed snapshot. It opens or updates one signed PR from `automation/upstream-refresh`, merges it and starts Pages on `master`. A run with only star, description or date changes does nothing. An interrupted run can pick up the open PR on the next refresh.
+
+The workflow accepts only a single verified GitHub Actions commit from this repository whose parent is the tested `master` commit and whose entire tree matches the checked snapshot. It pins the merge request to that commit. The separate PR workflow can show an approval prompt for bot-created PRs. The nightly workflow runs the same checks itself and never approves another workflow. To hide a housekeeping change in an existing project, add its URL and reason to `data/upstream_exclude.yaml`.
 
 To review new projects locally:
 
@@ -88,6 +90,8 @@ The workflow downloads the pinned Hugo release, verifies it against the release 
 | `make upstream` exits 1 | `gh auth status` | Log in with `gh auth login`, with the `read:org` scope |
 | Scheduled refresh reports missing merges or an incomplete search | Check whether GitHub returned every page and whether any repository moved or changed visibility | Retry a partial search. Review renamed or removed projects locally before changing the approved snapshot |
 | The nightly job stops while comparing the open PR | Check the latest commit on `automation/upstream-refresh` | Preserve any manual edits before replacing the bot branch. The comparison expects a verified GitHub Actions commit |
+| The merge job stops | Compare the PR author, branch, signature, tree and base with the refresh run | If `master` advanced, rerun the refresh on `master`. Inspect unexpected edits before retrying |
+| A nightly update merged but the site did not change | Check the publish job and the subsequent Site run | Run Site on `master` if the dispatch failed. The built-in token’s merge does not trigger a push workflow |
 | Site serves GitHub's 404 for every page | Settings → Pages: source must be "GitHub Actions" and the custom domain `www.ashtonkinslow.com` | Restore both, then re-run the workflow |
 | Console shows `ERR_NAME_NOT_RESOLVED` for `static.cloudflareinsights.com` | DNS for that host on the visitor's network | A DNS or ad blocker refusing Cloudflare's analytics beacon; the page is unaffected |
 | Matomo records no visits | Devtools, Network tab, on the live site: `js/c.js` and `c` from the tracker host | `c.js` failing: the tracker host is down or does not resolve (check it in a browser). `c` answering 400: `params.matomo.siteId` names no site. `c` answering 204 proves only that the hit arrived, since Matomo answers 204 to the hits it drops too: check that the page's origin is one of site 1's URLs in home-ops' Matomo settings. A visitor's blocker refusing either request is expected; the page is unaffected |
@@ -104,7 +108,7 @@ Fonts are self-hosted and the stylesheet is inlined. Production builds load self
 
 Keep the repository's Actions defaults at read-only, require approval for every outside contributor's fork workflows, and require full commit SHAs. Allow GitHub-owned actions and `peter-evans/create-pull-request`. Enable Actions to create PRs. The workflows use the built-in token and store no personal access token or signing key.
 
-The `pull_request` workflow has read-only contents access, no persisted checkout credentials and no publishing steps. The nightly job builds on `master` with read access. Only its separate PR job gets contents and pull request write permissions. It takes three files from the same run's one-day artifact. Only the Pages deploy job requests Pages and identity token write access. Keep the `github-pages` environment restricted to the `master` branch.
+The `pull_request` workflow has read-only contents access, no persisted checkout credentials and no publishing steps. The nightly job builds on `master` with read access. The PR job has contents and pull request write permissions and takes three files from the same run's one-day artifact. The merge job has contents write and pull request read access. It runs the script from `master`. A separate job with Actions write access dispatches Pages after a successful merge. Only the Pages deploy job requests Pages and identity token write access. Keep the `github-pages` environment restricted to the `master` branch.
 
 ## Design
 
@@ -131,9 +135,10 @@ content/                      home, experience, projects/, open-source
 data/                         upstream.json (generated), upstream_exclude.yaml (curated)
 scripts/update-upstream.sh    searches GitHub and filters repositories
 scripts/refresh-upstream.sh   compares snapshots and updates figure dates
-scripts/test-upstream.sh      offline refresh checks
+scripts/merge-upstream.sh     verifies and merges the tested bot commit
+scripts/test-upstream.sh      offline refresh and merge checks
 .github/actions/build-site/   shared Hugo build and internal link check
-.github/workflows/            pull-request.yml checks PRs, upstream.yml proposes updates, pages.yml deploys master
+.github/workflows/            pull-request.yml checks PRs, upstream.yml refreshes and merges, pages.yml deploys master
 layouts/baseof.html           document shell (fragment mode for the preview build's root page)
 layouts/home.html             home
 layouts/projects/list.html    projects index, grouped

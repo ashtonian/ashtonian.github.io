@@ -17,17 +17,14 @@ case "${1:-}" in
   --reviewed-only)
     ./scripts/update-upstream.sh --reviewed-only "$tmp/upstream.json"
     contributions "$tmp/upstream.json" > "$tmp/new"
-    for previous in "$data" "${2:-}"; do
-      [ -n "$previous" ] || continue
-      contributions "$previous" > "$tmp/previous"
-      if cmp -s "$tmp/new" "$tmp/previous"; then
-        echo "No new contribution changes."
-        exit 0
-      fi
-    done
+    contributions "$data" > "$tmp/previous"
+    if cmp -s "$tmp/new" "$tmp/previous"; then
+      echo "No new contribution changes."
+      exit 0
+    fi
     ;;
   '') ./scripts/update-upstream.sh "$tmp/upstream.json" ;;
-  *) echo "usage: $0 [--reviewed-only [pending-snapshot]]" >&2; exit 2 ;;
+  *) echo "usage: $0 [--reviewed-only]" >&2; exit 2 ;;
 esac
 
 date_re='[0-9]{4}-[0-9]{2}-[0-9]{2}'
