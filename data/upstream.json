@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-16",
   "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
   "projects": [
     {
@@ -19,7 +19,7 @@
     {
       "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "repo": "influxdata/telegraf",
-      "stars": 17954,
+      "stars": 17958,
       "url": "https://github.com/influxdata/telegraf",
       "prs": [
         {
@@ -47,7 +47,7 @@
     {
       "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "repo": "invoiceninja/invoiceninja",
-      "stars": 10699,
+      "stars": 10727,
       "url": "https://github.com/invoiceninja/invoiceninja",
       "prs": [
         {
@@ -61,7 +61,7 @@
     {
       "description": "A popular .NET validation library for building strongly-typed validation rules.",
       "repo": "FluentValidation/FluentValidation",
-      "stars": 9784,
+      "stars": 9785,
       "url": "https://github.com/FluentValidation/FluentValidation",
       "prs": [
         {
@@ -75,7 +75,7 @@
     {
       "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "repo": "mostlygeek/llama-swap",
-      "stars": 6476,
+      "stars": 6518,
       "url": "https://github.com/mostlygeek/llama-swap",
       "prs": [
         {
@@ -87,6 +87,20 @@
           "title": "cmd/kubeswap: configure emptyDir storage limits and medium",
           "url": "https://github.com/mostlygeek/llama-swap/pull/1422",
           "merged": "2026-12-08"
+        }
+      ],
+      "open": []
+    },
+    {
+      "description": "Prometheus community Helm charts",
+      "repo": "prometheus-community/helm-charts",
+      "stars": 6251,
+      "url": "https://github.com/prometheus-community/helm-charts",
+      "prs": [
+        {
+          "title": "[kube-prometheus-stack] Configure admission webhook Job limits",
+          "url": "https://github.com/prometheus-community/helm-charts/pull/7700",
+          "merged": "2026-12-16"
         }
       ],
       "open": []
@@ -130,6 +144,16 @@
       ],
       "open": [
         {
+          "title": "Fix QoS 0 delivery after a subscriber queue restarts",
+          "url": "https://github.com/vernemq/vernemq/pull/2633",
+          "opened": "2026-12-16"
+        },
+        {
+          "title": "Fix Common Test retries in CI",
+          "url": "https://github.com/vernemq/vernemq/pull/2632",
+          "opened": "2026-12-16"
+        },
+        {
           "title": "feature: add dynamic gossip for cluster",
           "url": "https://github.com/vernemq/vernemq/pull/2487",
           "opened": "2026-03-02"
@@ -164,7 +188,7 @@
     {
       "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "repo": "music-assistant/server",
-      "stars": 3454,
+      "stars": 3461,
       "url": "https://github.com/music-assistant/server",
       "prs": [
         {
@@ -217,7 +241,7 @@
     {
       "description": "ArgoProj Helm Charts",
       "repo": "argoproj/argo-helm",
-      "stars": 2403,
+      "stars": 2407,
       "url": "https://github.com/argoproj/argo-helm",
       "prs": [
         {
@@ -236,7 +260,7 @@
     {
       "description": "simple HTTP client in Erlang",
       "repo": "benoitc/hackney",
-      "stars": 1417,
+      "stars": 1418,
       "url": "https://github.com/benoitc/hackney",
       "prs": [
         {
@@ -250,7 +274,7 @@
     {
       "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "repo": "hoangsonww/Claude-Code-Agent-Monitor",
-      "stars": 1257,
+      "stars": 1258,
       "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
       "prs": [
         {
@@ -261,6 +285,11 @@
       ],
       "open": [
         {
+          "title": "perf(server): count subagent co-occurrence without joining every pair in long sessions",
+          "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/423",
+          "opened": "2026-12-13"
+        },
+        {
           "title": "perf(server): build analytics and workflows on the read-only worker",
           "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/422",
           "opened": "2026-12-13"
@@ -270,7 +299,7 @@
     {
       "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "repo": "madeofpendletonwool/PinePods",
-      "stars": 1138,
+      "stars": 1141,
       "url": "https://github.com/madeofpendletonwool/PinePods",
       "prs": [
         {
@@ -327,7 +356,7 @@
     {
       "description": "Lightweight MQTT benchmark tool written in Erlang",
       "repo": "emqx/emqtt-bench",
-      "stars": 573,
+      "stars": 574,
       "url": "https://github.com/emqx/emqtt-bench",
       "prs": [
         {
@@ -427,6 +456,21 @@
       "url": "https://github.com/tair-opensource/TairHash",
       "prs": [
         {
+          "title": "Replicate the expire a field is left with by increments, KEEPTTL and EXHPERSIST",
+          "url": "https://github.com/tair-opensource/TairHash/pull/73",
+          "merged": "2026-12-16"
+        },
+        {
+          "title": "Fix crashes, use-after-free and leaks in sort/slab mode",
+          "url": "https://github.com/tair-opensource/TairHash/pull/69",
+          "merged": "2026-12-15"
+        },
+        {
+          "title": "Fix CI, run it through tests/run.sh, and test Valkey and newer Redis",
+          "url": "https://github.com/tair-opensource/TairHash/pull/67",
+          "merged": "2026-12-14"
+        },
+        {
           "title": "add exhgetallwithver",
           "url": "https://github.com/tair-opensource/TairHash/pull/29",
           "merged": "2022-06-16"
@@ -446,16 +490,6 @@
         {
           "title": "Store each field as one allocation",
           "url": "https://github.com/tair-opensource/TairHash/pull/70",
-          "opened": "2026-11-11"
-        },
-        {
-          "title": "Fix crashes, use-after-free and leaks in sort/slab mode",
-          "url": "https://github.com/tair-opensource/TairHash/pull/69",
-          "opened": "2026-11-11"
-        },
-        {
-          "title": "Fix CI, run it through tests/run.sh, and test Valkey and newer Redis",
-          "url": "https://github.com/tair-opensource/TairHash/pull/67",
           "opened": "2026-11-11"
         },
         {
@@ -596,7 +630,7 @@
     {
       "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
       "repo": "modernc-org/sqlite",
-      "stars": 146,
+      "stars": 147,
       "url": "https://github.com/modernc-org/sqlite",
       "prs": [
         {
