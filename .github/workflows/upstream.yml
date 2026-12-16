@@ -1,0 +1,117 @@
+name: Refresh open-source contributions
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+      timezone: America/Chicago
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: upstream-refresh
+  cancel-in-progress: false
+
+env:
+  REFRESH_BRANCH: automation/upstream-refresh
+
+jobs:
+  refresh:
+    if: github.repository == 'ashtonian/ashtonian.github.io' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      changed: ${{ steps.snapshot.outputs.changed }}
+      date: ${{ steps.snapshot.outputs.date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Refresh reviewed projects
+        id: snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pending=
+          head=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base=master -f head="$GITHUB_REPOSITORY_OWNER:$REFRESH_BRANCH" \
+            --jq '.[0].head.sha // empty')
+          if [[ -n "$head" ]]; then
+            # Read only the proposed data, never check out a PR branch.
+            gh api "repos/$GITHUB_REPOSITORY/commits/$head" | jq -e \
+              '.author.login == "github-actions[bot]" and .commit.verification.verified' >/dev/null
+            pending="$RUNNER_TEMP/pending.json"
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/data/upstream.json?ref=$head" > "$pending"
+          fi
+          ./scripts/refresh-upstream.sh --reviewed-only "$pending"
+          if ! git diff --quiet -- data/upstream.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo "date=$(jq -er .generated data/upstream.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: ./.github/actions/build-site
+        if: steps.snapshot.outputs.changed == 'true'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.snapshot.outputs.changed == 'true'
+        with:
+          name: upstream-refresh
+          path: |
+            data/upstream.json
+            config/_default/hugo.toml
+            README.md
+          if-no-files-found: error
+          retention-days: 1
+
+  propose:
+    needs: refresh
+    if: github.repository == 'ashtonian/ashtonian.github.io' && github.ref == 'refs/heads/master' && needs.refresh.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the snapshot still matches master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/master" --jq .sha)" = "$GITHUB_SHA"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: upstream-refresh
+          path: ${{ runner.temp }}/refresh
+
+      - name: Copy only the reviewed files
+        run: |
+          set -euo pipefail
+          for file in data/upstream.json config/_default/hugo.toml README.md; do
+            cp "$RUNNER_TEMP/refresh/$file" "$file"
+          done
+          git diff --check
+
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          base: master
+          branch: ${{ env.REFRESH_BRANCH }}
+          sign-commits: true
+          add-paths: |
+            data/upstream.json
+            config/_default/hugo.toml
+            README.md
+          commit-message: Refresh open-source contributions to ${{ needs.refresh.outputs.date }}
+          title: Refresh open-source contributions to ${{ needs.refresh.outputs.date }}
+          body: |
+            Updates merged and open PRs for projects already on the site. The Hugo build and internal link check passed.
+
+            Review the new entries for housekeeping before merging. Exclusions belong in `data/upstream_exclude.yaml`.

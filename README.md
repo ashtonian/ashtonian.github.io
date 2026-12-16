@@ -11,10 +11,12 @@ Requires Hugo 0.169.0 or later (templates use `.RawSummary`; `module.hugoVersion
 | `make serve` | Live-reloading server at http://localhost:1313 |
 | `make build` | Production build into `public/` |
 | `make preview` | Build for hosts with no directory index into `public-artifact/` (relative `.html` links, embedded fonts) |
-| `make upstream` | Regenerate `data/upstream.json` from GitHub (needs `gh` and `jq`) |
+| `make upstream` | Refresh contributions and figure dates locally with authenticated `gh` and `jq` |
+| `./scripts/refresh-upstream.sh --reviewed-only` | Preview the scheduled refresh for previously reviewed projects |
+| `./scripts/test-upstream.sh` | Check project filtering, date updates, incomplete results and repeat runs without contacting GitHub |
 | `make clean` | Remove build output |
 
-CI (`.github/workflows/pages.yml`) builds every push and pull request and fails on any internal link that does not resolve. Pushes to `master` deploy.
+Pull requests run the refresh tests, Hugo build and internal link check on a GitHub-hosted runner. Pushes to `master` build and deploy. Both paths use the same build steps in `.github/actions/build-site` so they use the same Hugo version.
 
 ## Configuration
 
@@ -52,12 +54,20 @@ All in `config/_default/hugo.toml`.
 
 `layouts/_partials/upstream-projects.html` is the only place exclusions are applied. The open-source page, the home page summary, the totals, the project facts (`layouts/_partials/fact-value.html`) and the `{{</* upstream repo="owner/name" */>}}` shortcode all read from it, so they cannot disagree. An unknown repo in the shortcode or a figure fails the build.
 
-To refresh the contributions:
+### Refresh contributions
+
+[Refresh open-source contributions](https://github.com/ashtonian/ashtonian.github.io/actions/workflows/upstream.yml) runs daily at 03:17 in `America/Chicago`. Use **Run workflow** on `master` to run it on demand. It checks merged and open PRs in the projects already listed in `data/upstream.json`. A first merge in another project needs a local review because the runner cannot see private organisation memberships or `.upstream-exclude`.
+
+When contributions change, the workflow runs the build and link check and opens or updates one PR from `automation/upstream-refresh`. It refreshes stars and descriptions along with the PRs. Changes to metadata or dates alone do not trigger a PR. The run also skips a snapshot already proposed by the bot. Review new entries for housekeeping before merging. GitHub may require **Approve workflows** on a bot-created PR to start the separate PR checks.
+
+To review new projects locally:
 
 1. `make upstream`. Repositories owned by the account, or by any organisation it belongs to, are skipped without being named; `gh` needs the `read:org` scope to see private memberships.
 2. If a project appears that is not in `data/upstream.json` yet, the run stops with exit 3 and lists it, writing nothing. Check each one. A repository to leave out entirely goes in `.upstream-exclude` (one `owner/name` per line), which is gitignored so its name is never published. Then run `UPSTREAM_ACCEPT_NEW=1 make upstream`.
 3. Review the diff and add any PR that is housekeeping to `data/upstream_exclude.yaml`.
-4. Set `params.figuresAsOf` to the day you regenerated.
+4. Check the diff and run `make build`. The refresh copies the snapshot date to `params.figuresAsOf` and this README. Commit all three files together when they change.
+
+The generator accepts `UPSTREAM_AUTHOR` (GitHub login, default `ashtonian`) and `UPSTREAM_ACCEPT_NEW` (default `0`, set to `1` after local review). The nightly path always restricts the result to reviewed projects. GitHub Search returns at most 1,000 results per query. The script stops if the pages are incomplete or their counts disagree.
 
 ## Deployment
 
@@ -76,6 +86,8 @@ The workflow downloads the pinned Hugo release, verifies it against the release 
 | Build fails in the `upstream` shortcode, a project fact or `home featured` | The error names the repo | The repo has no shown merged PRs in `data/upstream.json`: fix the repo name, regenerate, or check it isn't excluded in `data/upstream_exclude.yaml` |
 | `make upstream` exits 3 | It lists the projects that are new since the last run | Check each; put any that must stay private in `.upstream-exclude`; rerun with `UPSTREAM_ACCEPT_NEW=1` |
 | `make upstream` exits 1 | `gh auth status` | Log in with `gh auth login`, with the `read:org` scope |
+| Scheduled refresh reports missing merges or an incomplete search | Check whether GitHub returned every page and whether any repository moved or changed visibility | Retry a partial search. Review renamed or removed projects locally before changing the approved snapshot |
+| The nightly job stops while comparing the open PR | Check the latest commit on `automation/upstream-refresh` | Preserve any manual edits before replacing the bot branch. The comparison expects a verified GitHub Actions commit |
 | Site serves GitHub's 404 for every page | Settings → Pages: source must be "GitHub Actions" and the custom domain `www.ashtonkinslow.com` | Restore both, then re-run the workflow |
 | Console shows `ERR_NAME_NOT_RESOLVED` for `static.cloudflareinsights.com` | DNS for that host on the visitor's network | A DNS or ad blocker refusing Cloudflare's analytics beacon; the page is unaffected |
 | Matomo records no visits | Devtools, Network tab, on the live site: `js/c.js` and `c` from the tracker host | `c.js` failing: the tracker host is down or does not resolve (check it in a browser). `c` answering 400: `params.matomo.siteId` names no site. `c` answering 204 proves only that the hit arrived, since Matomo answers 204 to the hits it drops too: check that the page's origin is one of site 1's URLs in home-ops' Matomo settings. A visitor's blocker refusing either request is expected; the page is unaffected |
@@ -88,7 +100,11 @@ The workflow downloads the pinned Hugo release, verifies it against the release 
 
 ## Security and privacy
 
-Fonts are self-hosted and the stylesheet is inlined. Production builds load self-hosted Matomo from `t.m.ashtonkinslow.com` (`layouts/_partials/analytics.html`; `hugo server` and the preview build do not): an async script and a beacon to the same host. It sets first-party cookies on `ashtonkinslow.com` and its subdomains (`_pk_id` for 13 months, `_pk_ses` for 30 minutes, `_pk_ref` for 6 months), keeps visitors' full IP addresses, and does not honour Do Not Track; it records page views, time on page, outlinks, downloads, uncaught JavaScript errors, page-load timings, and the browser's screen resolution and client hints (brand and full version, platform and its version, device model). There is no consent banner and no opt-out control. Cloudflare, in front of Pages, adds two things at its edge that are not in this repository: its Web Analytics beacon (a `static.cloudflareinsights.com` script, cookieless) in HTML served to browsers, and a `/cdn-cgi/speculation` prefetch rule. Both are zone settings in the Cloudflare dashboard (Web Analytics and Speed), and `curl` without browser headers does not see the beacon. The scripts are inline: the theme toggle on every page, which stores one `localStorage` key, `theme`, set only when a visitor clicks it, and the open-source sort, which stores nothing and keeps its choice in the URL. Without JavaScript the site renders light, in its default order, and neither control is shown. The only data the site publishes is already public on GitHub. The contributions data skips the account's own organisations and anything in the gitignored `.upstream-exclude`, and a newly appearing project stops the refresh until someone has looked at it, so a private organisation's name is never published by accident.
+Fonts are self-hosted and the stylesheet is inlined. Production builds load self-hosted Matomo from `t.m.ashtonkinslow.com` (`layouts/_partials/analytics.html`; `hugo server` and the preview build do not): an async script and a beacon to the same host. It sets first-party cookies on `ashtonkinslow.com` and its subdomains (`_pk_id` for 13 months, `_pk_ses` for 30 minutes, `_pk_ref` for 6 months), keeps visitors' full IP addresses, and does not honour Do Not Track; it records page views, time on page, outlinks, downloads, uncaught JavaScript errors, page-load timings, and the browser's screen resolution and client hints (brand and full version, platform and its version, device model). There is no consent banner and no opt-out control. Cloudflare, in front of Pages, adds two things at its edge that are not in this repository: its Web Analytics beacon (a `static.cloudflareinsights.com` script, cookieless) in HTML served to browsers, and a `/cdn-cgi/speculation` prefetch rule. Both are zone settings in the Cloudflare dashboard (Web Analytics and Speed), and `curl` without browser headers does not see the beacon. The scripts are inline: the theme toggle on every page, which stores one `localStorage` key, `theme`, set only when a visitor clicks it, and the open-source sort, which stores nothing and keeps its choice in the URL. Without JavaScript the site renders light, in its default order, and neither control is shown. The only data the site publishes is already public on GitHub. The local refresh filters private memberships and the gitignored `.upstream-exclude` before listing new projects for review. The nightly job discards unreviewed project names before logging or exporting data. It refuses to drop previously recorded merges.
+
+Keep the repository's Actions defaults at read-only, require approval for every outside contributor's fork workflows, and require full commit SHAs. Allow GitHub-owned actions and `peter-evans/create-pull-request`. Enable Actions to create PRs. The workflows use the built-in token and store no personal access token or signing key.
+
+The `pull_request` workflow has read-only contents access, no persisted checkout credentials and no publishing steps. The nightly job builds on `master` with read access. Only its separate PR job gets contents and pull request write permissions. It takes three files from the same run's one-day artifact. Only the Pages deploy job requests Pages and identity token write access. Keep the `github-pages` environment restricted to the `master` branch.
 
 ## Design
 
@@ -113,7 +129,11 @@ config/_default/hugo.toml     site config
 config/artifact/hugo.toml     preview-build overrides
 content/                      home, experience, projects/, open-source
 data/                         upstream.json (generated), upstream_exclude.yaml (curated)
-scripts/update-upstream.sh    regenerates data/upstream.json
+scripts/update-upstream.sh    searches GitHub and filters repositories
+scripts/refresh-upstream.sh   compares snapshots and updates figure dates
+scripts/test-upstream.sh      offline refresh checks
+.github/actions/build-site/   shared Hugo build and internal link check
+.github/workflows/            pull-request.yml checks PRs, upstream.yml proposes updates, pages.yml deploys master
 layouts/baseof.html           document shell (fragment mode for the preview build's root page)
 layouts/home.html             home
 layouts/projects/list.html    projects index, grouped

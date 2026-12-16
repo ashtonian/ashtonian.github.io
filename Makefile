@@ -6,7 +6,7 @@ help:
 	@echo "make serve      live-reloading local server at http://localhost:1313"
 	@echo "make build      production build into public/"
 	@echo "make preview    build for plain-file hosts (no directory index) into public-artifact/"
-	@echo "make upstream   regenerate data/upstream.json from GitHub (needs gh and jq)"
+	@echo "make upstream   refresh contributions and figure dates (needs gh and jq)"
 	@echo "make clean      remove build output"
 
 serve:
@@ -19,7 +19,7 @@ preview:
 	$(HUGO) --gc --cleanDestinationDir --environment artifact --destination public-artifact
 
 upstream:
-	./scripts/update-upstream.sh
+	./scripts/refresh-upstream.sh
 
 clean:
 	rm -rf public public-artifact resources/_gen .hugo_build.lock
