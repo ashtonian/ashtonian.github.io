@@ -60,7 +60,7 @@ All in `config/_default/hugo.toml`.
 
 When contributions change, the workflow runs the refresh tests, Hugo build and link check on the proposed snapshot. It opens or updates one signed PR from `automation/upstream-refresh`, merges it and starts Pages on `master`. A run with only star, description or date changes does nothing. An interrupted run can pick up the open PR on the next refresh.
 
-The workflow accepts only a single verified GitHub Actions commit from this repository whose parent is the tested `master` commit and whose entire tree matches the checked snapshot. It pins the merge request to that commit. The separate PR workflow can show an approval prompt for bot-created PRs. The nightly workflow runs the same checks itself and never approves another workflow. To hide a housekeeping change in an existing project, add its URL and reason to `data/upstream_exclude.yaml`.
+The workflow accepts only a single verified GitHub Actions commit from this repository whose parent is the tested `master` commit and whose entire tree matches the checked snapshot. It pins the merge request to that commit. The bot adds `[skip ci]` to the generated commit to avoid a duplicate PR run that would wait for human approval. Its PR links to the completed checks in the nightly run. The Pages dispatch runs independently. To hide a housekeeping change in an existing project, add its URL and reason to `data/upstream_exclude.yaml`.
 
 To review new projects locally:
 
