@@ -3,10 +3,10 @@
   "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
   "projects": [
     {
-      "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
       "repo": "go-playground/validator",
-      "stars": 20249,
       "url": "https://github.com/go-playground/validator",
+      "stars": 20249,
+      "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
       "prs": [
         {
           "title": "add missing `Engine()` to default validator for gin override example",
@@ -17,10 +17,10 @@
       "open": []
     },
     {
-      "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "repo": "influxdata/telegraf",
-      "stars": 17958,
       "url": "https://github.com/influxdata/telegraf",
+      "stars": 17958,
+      "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "prs": [
         {
           "title": "update nsq input plugin to be compatible with latest version 1.0.0-co…",
@@ -31,10 +31,10 @@
       "open": []
     },
     {
-      "description": "Automatically generate RESTful API documentation with Swagger 2.0 for Go.",
       "repo": "swaggo/swag",
-      "stars": 13054,
       "url": "https://github.com/swaggo/swag",
+      "stars": 13054,
+      "description": "Automatically generate RESTful API documentation with Swagger 2.0 for Go.",
       "prs": [
         {
           "title": "remove panic in favor of printed warning",
@@ -45,10 +45,10 @@
       "open": []
     },
     {
-      "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "repo": "invoiceninja/invoiceninja",
-      "stars": 10727,
       "url": "https://github.com/invoiceninja/invoiceninja",
+      "stars": 10728,
+      "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "prs": [
         {
           "title": "Allow a CA certificate for the default MySQL connection",
@@ -59,10 +59,10 @@
       "open": []
     },
     {
-      "description": "A popular .NET validation library for building strongly-typed validation rules.",
       "repo": "FluentValidation/FluentValidation",
-      "stars": 9785,
       "url": "https://github.com/FluentValidation/FluentValidation",
+      "stars": 9785,
+      "description": "A popular .NET validation library for building strongly-typed validation rules.",
       "prs": [
         {
           "title": "initial with severity option feature implementation as per discussed …",
@@ -73,10 +73,10 @@
       "open": []
     },
     {
-      "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "repo": "mostlygeek/llama-swap",
-      "stars": 6518,
       "url": "https://github.com/mostlygeek/llama-swap",
+      "stars": 6519,
+      "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "prs": [
         {
           "title": "cmd/kubeswap: configure backend security contexts",
@@ -92,10 +92,10 @@
       "open": []
     },
     {
-      "description": "Prometheus community Helm charts",
       "repo": "prometheus-community/helm-charts",
-      "stars": 6251,
       "url": "https://github.com/prometheus-community/helm-charts",
+      "stars": 6251,
+      "description": "Prometheus community Helm charts",
       "prs": [
         {
           "title": "[kube-prometheus-stack] Configure admission webhook Job limits",
@@ -106,11 +106,21 @@
       "open": []
     },
     {
-      "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
       "repo": "vernemq/vernemq",
-      "stars": 3668,
       "url": "https://github.com/vernemq/vernemq",
+      "stars": 3668,
+      "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
       "prs": [
+        {
+          "title": "Fix QoS 0 delivery after a subscriber queue restarts",
+          "url": "https://github.com/vernemq/vernemq/pull/2633",
+          "merged": "2026-12-16"
+        },
+        {
+          "title": "Fix Common Test retries in CI",
+          "url": "https://github.com/vernemq/vernemq/pull/2632",
+          "merged": "2026-12-16"
+        },
         {
           "title": "bump hackney for upstream fix for unix sockets",
           "url": "https://github.com/vernemq/vernemq/pull/2579",
@@ -144,16 +154,6 @@
       ],
       "open": [
         {
-          "title": "Fix QoS 0 delivery after a subscriber queue restarts",
-          "url": "https://github.com/vernemq/vernemq/pull/2633",
-          "opened": "2026-12-16"
-        },
-        {
-          "title": "Fix Common Test retries in CI",
-          "url": "https://github.com/vernemq/vernemq/pull/2632",
-          "opened": "2026-12-16"
-        },
-        {
           "title": "feature: add dynamic gossip for cluster",
           "url": "https://github.com/vernemq/vernemq/pull/2487",
           "opened": "2026-03-02"
@@ -186,10 +186,10 @@
       ]
     },
     {
-      "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "repo": "music-assistant/server",
-      "stars": 3461,
       "url": "https://github.com/music-assistant/server",
+      "stars": 3462,
+      "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "prs": [
         {
           "title": "Keep an enabled admin when admins disable or delete each other",
@@ -206,10 +206,10 @@
       ]
     },
     {
-      "description": "☔️ A complete Go cache library that brings you multiple ways of managing your caches",
       "repo": "eko/gocache",
-      "stars": 2891,
       "url": "https://github.com/eko/gocache",
+      "stars": 2891,
+      "description": "☔️ A complete Go cache library that brings you multiple ways of managing your caches",
       "prs": [
         {
           "title": "add standard not found error",
@@ -225,10 +225,10 @@
       "open": []
     },
     {
-      "description": "Curated list of MQTT brokers, clients, tools, resources and more.",
       "repo": "awesome-mqtt/awesome-mqtt",
-      "stars": 2422,
       "url": "https://github.com/awesome-mqtt/awesome-mqtt",
+      "stars": 2422,
+      "description": "Curated list of MQTT brokers, clients, tools, resources and more.",
       "prs": [
         {
           "title": "Add mqttv5 to the GoLang clients",
@@ -239,10 +239,10 @@
       "open": []
     },
     {
-      "description": "ArgoProj Helm Charts",
       "repo": "argoproj/argo-helm",
-      "stars": 2407,
       "url": "https://github.com/argoproj/argo-helm",
+      "stars": 2407,
+      "description": "ArgoProj Helm Charts",
       "prs": [
         {
           "title": "feat(argo-cd): configure Redis secret init Job limits",
@@ -258,10 +258,10 @@
       "open": []
     },
     {
-      "description": "simple HTTP client in Erlang",
       "repo": "benoitc/hackney",
-      "stars": 1418,
       "url": "https://github.com/benoitc/hackney",
+      "stars": 1418,
+      "description": "simple HTTP client in Erlang",
       "prs": [
         {
           "title": "fix: pool http+unix connections over the unix socket",
@@ -272,10 +272,10 @@
       "open": []
     },
     {
-      "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "repo": "hoangsonww/Claude-Code-Agent-Monitor",
-      "stars": 1258,
       "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
+      "stars": 1258,
+      "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "prs": [
         {
           "title": "fix(import): read each subagent's tool events once instead of probing per call",
@@ -297,10 +297,10 @@
       ]
     },
     {
-      "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "repo": "madeofpendletonwool/PinePods",
-      "stars": 1141,
       "url": "https://github.com/madeofpendletonwool/PinePods",
+      "stars": 1141,
+      "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "prs": [
         {
           "title": "perf(api): reduce database work when starting playback",
@@ -326,10 +326,10 @@
       "open": []
     },
     {
-      "description": "AWS ECS terraform module",
       "repo": "arminc/terraform-ecs",
-      "stars": 807,
       "url": "https://github.com/arminc/terraform-ecs",
+      "stars": 807,
+      "description": "AWS ECS terraform module",
       "prs": [
         {
           "title": "alb resource renam https -≥ http",
@@ -340,10 +340,10 @@
       "open": []
     },
     {
-      "description": "CSI Driver for Amazon EFS https://aws.amazon.com/efs/",
       "repo": "kubernetes-sigs/aws-efs-csi-driver",
-      "stars": 807,
       "url": "https://github.com/kubernetes-sigs/aws-efs-csi-driver",
+      "stars": 807,
+      "description": "CSI Driver for Amazon EFS https://aws.amazon.com/efs/",
       "prs": [
         {
           "title": "update kube dependencies to 1.22.1 and aws-sdk to 1.40.29",
@@ -354,10 +354,10 @@
       "open": []
     },
     {
-      "description": "Lightweight MQTT benchmark tool written in Erlang",
       "repo": "emqx/emqtt-bench",
-      "stars": 574,
       "url": "https://github.com/emqx/emqtt-bench",
+      "stars": 574,
+      "description": "Lightweight MQTT benchmark tool written in Erlang",
       "prs": [
         {
           "title": "Add more histogram buckets",
@@ -373,10 +373,10 @@
       "open": []
     },
     {
-      "description": "Trimmed down {{mustache}} templates in .NET",
       "repo": "StubbleOrg/Stubble",
-      "stars": 452,
       "url": "https://github.com/StubbleOrg/Stubble",
+      "stars": 451,
+      "description": "Trimmed down {{mustache}} templates in .NET",
       "prs": [
         {
           "title": "Update config docs",
@@ -387,10 +387,10 @@
       "open": []
     },
     {
-      "description": "Resource Query Language for REST",
       "repo": "a8m/rql",
-      "stars": 366,
       "url": "https://github.com/a8m/rql",
+      "stars": 366,
+      "description": "Resource Query Language for REST",
       "prs": [
         {
           "title": "expose ParseQuery to parse query struct",
@@ -422,10 +422,10 @@
       ]
     },
     {
-      "description": "Script and create SQL Server objects quickly",
       "repo": "sethreno/schemazen",
-      "stars": 353,
       "url": "https://github.com/sethreno/schemazen",
+      "stars": 353,
+      "description": "Script and create SQL Server objects quickly",
       "prs": [
         {
           "title": "Implementing C# 6.0 Features for readability.",
@@ -436,10 +436,10 @@
       "open": []
     },
     {
-      "description": "Twilio library for Go (golang).",
       "repo": "sfreiberg/gotwilio",
-      "stars": 341,
       "url": "https://github.com/sfreiberg/gotwilio",
+      "stars": 341,
+      "description": "Twilio library for Go (golang).",
       "prs": [
         {
           "title": "add initial go build workflow",
@@ -450,10 +450,10 @@
       "open": []
     },
     {
-      "description": "A redis module, similar to redis hash, but you can set expiration and version for field.",
       "repo": "tair-opensource/TairHash",
-      "stars": 248,
       "url": "https://github.com/tair-opensource/TairHash",
+      "stars": 248,
+      "description": "A redis module, similar to redis hash, but you can set expiration and version for field.",
       "prs": [
         {
           "title": "Replicate the expire a field is left with by increments, KEEPTTL and EXHPERSIST",
@@ -500,10 +500,10 @@
       ]
     },
     {
-      "description": "DMARC aggregate report parser with a built-in dashboard. One Go binary, IMAP in, SQLite, Prometheus metrics, MCP server. Apache-2.0.",
       "repo": "dmarcguardhq/parse-dmarc",
-      "stars": 241,
       "url": "https://github.com/dmarcguardhq/parse-dmarc",
+      "stars": 241,
+      "description": "DMARC aggregate report parser with a built-in dashboard. One Go binary, IMAP in, SQLite, Prometheus metrics, MCP server. Apache-2.0.",
       "prs": [
         {
           "title": "feat(logger): JSON log format",
@@ -555,10 +555,10 @@
       ]
     },
     {
-      "description": "auto adjust your GOGC value",
       "repo": "cch123/gogctuner",
-      "stars": 231,
       "url": "https://github.com/cch123/gogctuner",
+      "stars": 231,
+      "description": "auto adjust your GOGC value",
       "prs": [
         {
           "title": "only adjust gc value if its changed, cleanup logs, disable debug logs…",
@@ -579,10 +579,10 @@
       "open": []
     },
     {
-      "description": "VerneMQ Docker image - Starts the VerneMQ MQTT broker and listens on 1883 and 8080 (for websockets).",
       "repo": "vernemq/docker-vernemq",
-      "stars": 184,
       "url": "https://github.com/vernemq/docker-vernemq",
+      "stars": 184,
+      "description": "VerneMQ Docker image - Starts the VerneMQ MQTT broker and listens on 1883 and 8080 (for websockets).",
       "prs": [
         {
           "title": "add auto port config to vernemq.sh",
@@ -609,10 +609,10 @@
       ]
     },
     {
-      "description": "| Public |  A repository of step templates and other community-contributed extensions to Octopus Deploy",
       "repo": "OctopusDeploy/Library",
-      "stars": 183,
       "url": "https://github.com/OctopusDeploy/Library",
+      "stars": 182,
+      "description": "| Public |  A repository of step templates and other community-contributed extensions to Octopus Deploy",
       "prs": [
         {
           "title": "Adding option to adjust what recycle events are logged",
@@ -628,10 +628,10 @@
       "open": []
     },
     {
-      "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
       "repo": "modernc-org/sqlite",
-      "stars": 147,
       "url": "https://github.com/modernc-org/sqlite",
+      "stars": 147,
+      "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
       "prs": [
         {
           "title": "Prepare the statements of Prepare and PrepareContext with SQLITE_PREPARE_PERSISTENT",
@@ -642,10 +642,10 @@
       "open": []
     },
     {
-      "description": "Kubernetes CSI driver for TrueNAS Scale",
       "repo": "fenio/tns-csi",
-      "stars": 139,
       "url": "https://github.com/fenio/tns-csi",
+      "stars": 139,
+      "description": "Kubernetes CSI driver for TrueNAS Scale",
       "prs": [
         {
           "title": "feat(chart): run the controller non-root with a restricted securityContext",
@@ -681,10 +681,10 @@
       "open": []
     },
     {
-      "description": "OpenAPI Spec SDK and Converter for OpenAPI 3.0 and 2.0 Specs to Postman 2.0 Collections. Example RingCentral spec included.",
       "repo": "grokify/spectrum",
-      "stars": 117,
       "url": "https://github.com/grokify/spectrum",
+      "stars": 117,
+      "description": "OpenAPI Spec SDK and Converter for OpenAPI 3.0 and 2.0 Specs to Postman 2.0 Collections. Example RingCentral spec included.",
       "prs": [
         {
           "title": "fixing consumes vs produces header issue",
@@ -695,10 +695,10 @@
       "open": []
     },
     {
-      "description": "NuGet package server powered by Lucene.Net.Linq",
       "repo": "themotleyfool/NuGet.Lucene",
-      "stars": 62,
       "url": "https://github.com/themotleyfool/NuGet.Lucene",
+      "stars": 62,
+      "description": "NuGet package server powered by Lucene.Net.Linq",
       "prs": [
         {
           "title": "Updating source mapping variables based on issue",
@@ -709,10 +709,10 @@
       "open": []
     },
     {
-      "description": "Drone plugin for triggering Rancher deployments",
       "repo": "josmo/drone-rancher",
-      "stars": 53,
       "url": "https://github.com/josmo/drone-rancher",
+      "stars": 53,
+      "description": "Drone plugin for triggering Rancher deployments",
       "prs": [
         {
           "title": "add `for rancher 1.x only` in initial summary so its clear.",
@@ -723,10 +723,10 @@
       "open": []
     },
     {
-      "description": "Woodpecker CI Helm Charts",
       "repo": "woodpecker-ci/helm",
-      "stars": 52,
       "url": "https://github.com/woodpecker-ci/helm",
+      "stars": 52,
+      "description": "Woodpecker CI Helm Charts",
       "prs": [
         {
           "title": "fix woodpecker_server to work out of the box",
@@ -737,10 +737,10 @@
       "open": []
     },
     {
-      "description": "Terraform module to ease deployment of the AWS ALB Ingress Controller",
       "repo": "GSA/terraform-kubernetes-aws-load-balancer-controller",
-      "stars": 23,
       "url": "https://github.com/GSA/terraform-kubernetes-aws-load-balancer-controller",
+      "stars": 23,
+      "description": "Terraform module to ease deployment of the AWS ALB Ingress Controller",
       "prs": [
         {
           "title": "add passthrough variables to chart",
@@ -771,10 +771,10 @@
       "open": []
     },
     {
-      "description": "Collection of Helm charts that developed by the BeeInventor.",
       "repo": "BeeInventor/charts",
-      "stars": 10,
       "url": "https://github.com/BeeInventor/charts",
+      "stars": 10,
+      "description": "Collection of Helm charts that developed by the BeeInventor.",
       "prs": [
         {
           "title": "add extraEnv arg to nsqd statefulset",
@@ -800,10 +800,10 @@
       "open": []
     },
     {
-      "description": "Unofficial Terraform module to create Cloudflare records for setting up FastMail.",
       "repo": "bluk/terraform-cloudflare-fastmail-dns",
-      "stars": 4,
       "url": "https://github.com/bluk/terraform-cloudflare-fastmail-dns",
+      "stars": 4,
+      "description": "Unofficial Terraform module to create Cloudflare records for setting up FastMail.",
       "prs": [
         {
           "title": "Remove adsp, client_smtp, add dmarc, fix _srv bug",
