@@ -2,21 +2,20 @@
 title: pkg
 weight: 20
 group: libraries
-stack: Go · net/http · SQLite, PostgreSQL, CockroachDB or memory
+stack: Go · net/http
 license: MIT
-aliases: [/projects/config/, /projects/httpx/, /projects/quarry/, /projects/gowalker/]
-tagline: The Go libraries my services share. Typed configuration, HTTP client layers and resource APIs.
-summary: The Go libraries my services are built on, each its own module. config loads one tagged struct from files, environment and flags and reloads it safely; httpx adds retries, circuit breaking and standards-following caching to Go's own http.Client; quarry turns struct tags into validated, tenant-scoped list and patch APIs on SQL or in memory.
+aliases: [/projects/config/, /projects/httpx/, /projects/gowalker/]
+tagline: The Go libraries my services share. Typed configuration and HTTP client layers.
+summary: The Go libraries my services are built on, each its own module. config loads one tagged struct from files, environment and flags and reloads it safely, and httpx adds retries, circuit breaking and standards-following caching to Go's own http.Client.
 repo: https://github.com/ashtonian/pkg
 ---
 
 ## What it solves
 
-Three problems every service I write runs into, solved once and versioned separately so a service takes only what it uses.
+Two problems every service I write runs into, solved once and versioned separately so a service takes only what it uses.
 
 - **Configuration that drifts.** A service's configuration usually lives in several places that drift apart: the struct, the defaults, the environment variable names, the flag help, the example file and whatever redacts secrets in logs. In config the tagged struct is the only definition. Environment names, flag help, starter files and a JSON Schema are derived from it, and a reload that fails validation leaves the running configuration in place.
 - **Calling other services well.** That takes more than `http.Get`: retries that only replay what is safe to replay, backoff that honours `Retry-After`, a breaker so a failing origin isn't hammered, cache revalidation, credentials that only go to their own host. Most libraries that offer this replace `net/http` with a client of their own. httpx keeps the standard client and adds each behaviour as a transport layer around the one you already have.
-- **The same list endpoint, written again.** Parse a filter, check the fields are allowed, add a sort and a cursor, scope it to the tenant, compile it to SQL without opening an injection hole. quarry makes that one declaration per resource; the application keeps its schema, its authorization and the scope each request runs under.
 
 ## Use it
 
@@ -126,48 +125,16 @@ cache, err := httpx.NewCacheTransport(transport, nil) // Bounded private cache.
 client := &http.Client{Transport: cache, Timeout: 10 * time.Second}
 ```
 
-### quarry
-
-```bash
-go get github.com/ashtonian/pkg/quarry@latest github.com/ashtonian/pkg/quarry/quarrysql@latest
-```
-
-From the README's quick start, which runs on an in-memory SQLite database and is checked as an example test:
-
-```go
-type Device struct {
-    ID       string `json:"id"        db:"id"        quarry:"filter,sort"`
-    TenantID string `json:"tenant_id" db:"tenant_id"`
-    Name     string `json:"name"      db:"name"      quarry:"filter,sort,patch"`
-    Status   string `json:"status"    db:"status"    quarry:"filter,patch" enum:"active,offline"`
-}
-
-devices := quarry.MustNew[Device](db.Provider(), "devices", quarry.TenantColumn("tenant_id"), quarry.PageSize(25, 100))
-scope := quarry.Scope{Tenant: "t1"}
-
-// The query string a client sends to a list endpoint.
-q, _ := url.ParseQuery(`status=active&filter={"name":{"$ne":"spare"}}&sort=name&page_size=10`)
-req, err := devices.ParseList(q)
-page, err := devices.List(ctx, req, scope)
-
-patch, err := devices.ParseMergePatch([]byte(`{"status":"offline"}`))
-res, err := devices.Update(ctx, patch, quarry.ByID("d1"), scope)
-```
-
-The scope comes from the server, never the request, so another tenant's rows are not found. The [example server](https://github.com/ashtonian/pkg/tree/main/quarry/examples/server) mounts the same resources over HTTP with authentication, facets and patches.
-
 ## Good at
 
 - **config:** long-running services. Reloads come from file watches, polling or signals, a reload that fails validation keeps the previous configuration live, and an unknown key fails with a suggestion such as `server.prot (did you mean server.port?)`.
 - **httpx:** safe retries (idempotent methods by default, an idempotency key or explicit opt-in for writes), breakers and budgets per origin, caching that follows HTTP's rules with each caller's entries kept apart, and credentials bound to their origin.
-- **quarry:** client-shaped queries on multi-tenant resource APIs: nested filters, keyset pagination, facets, search and field masks, validated against the struct, with the tenant applied on every verb before any statement runs. A Go client, a TypeScript SDK and an OpenAPI 3.1 document come from the same declaration.
 
 ## Not for
 
 - **config:** formats beyond YAML and JSON without adding a koanf parser, or remote stores and secret managers without writing the provider.
 - **httpx:** failing over to another host or region, or rate limits shared across processes. Retries repeat the same target, and budgets are per transport.
-- **quarry:** joins and reports with a fixed shape, which belong in hand-written SQL or sqlc (quarry can share a transaction with them); offset paging and regular-expression filters, which it refuses by design.
-- A frozen API. All three are pre-1.0, and a minor release may change them.
+- A frozen API. Both are pre-1.0, and a minor release may change them.
 
 ## The HTTP standards httpx follows
 
