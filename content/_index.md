@@ -13,6 +13,9 @@ principles:
     evidence:
       - page: /projects/vernemq
       - page: /open-source
+  - text: Use agents, own the result. They speed up the work; I choose the problem, set the design and make the final call.
+    evidence:
+      - page: /open-source
 # Named in the home page's open-source line, in this order. Each must have merged
 # pull requests shown in data/upstream.json, or the build fails.
 featured:
