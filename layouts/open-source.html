@@ -3,6 +3,7 @@
 <header class="case-head">
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ $total.prs }} merged pull requests across {{ $total.projects }} projects.</p>
+  {{ with .Params.note }}<p class="head-note">{{ . }}</p>{{ end }}
 </header>
 
 <section class="contributions" aria-label="Contributions by project">
