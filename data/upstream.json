@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-19",
   "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
   "projects": [
     {
       "repo": "go-playground/validator",
       "url": "https://github.com/go-playground/validator",
-      "stars": 20249,
+      "stars": 20250,
       "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
       "prs": [
         {
@@ -19,7 +19,7 @@
     {
       "repo": "influxdata/telegraf",
       "url": "https://github.com/influxdata/telegraf",
-      "stars": 17958,
+      "stars": 17962,
       "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "prs": [
         {
@@ -47,7 +47,7 @@
     {
       "repo": "invoiceninja/invoiceninja",
       "url": "https://github.com/invoiceninja/invoiceninja",
-      "stars": 10728,
+      "stars": 10750,
       "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "prs": [
         {
@@ -61,7 +61,7 @@
     {
       "repo": "FluentValidation/FluentValidation",
       "url": "https://github.com/FluentValidation/FluentValidation",
-      "stars": 9785,
+      "stars": 9786,
       "description": "A popular .NET validation library for building strongly-typed validation rules.",
       "prs": [
         {
@@ -75,7 +75,7 @@
     {
       "repo": "mostlygeek/llama-swap",
       "url": "https://github.com/mostlygeek/llama-swap",
-      "stars": 6519,
+      "stars": 6541,
       "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "prs": [
         {
@@ -94,7 +94,7 @@
     {
       "repo": "prometheus-community/helm-charts",
       "url": "https://github.com/prometheus-community/helm-charts",
-      "stars": 6251,
+      "stars": 6252,
       "description": "Prometheus community Helm charts",
       "prs": [
         {
@@ -108,7 +108,7 @@
     {
       "repo": "vernemq/vernemq",
       "url": "https://github.com/vernemq/vernemq",
-      "stars": 3668,
+      "stars": 3670,
       "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
       "prs": [
         {
@@ -188,7 +188,7 @@
     {
       "repo": "music-assistant/server",
       "url": "https://github.com/music-assistant/server",
-      "stars": 3462,
+      "stars": 3482,
       "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "prs": [
         {
@@ -199,6 +199,11 @@
       ],
       "open": [
         {
+          "title": "Add sign-in with an OpenID Connect provider",
+          "url": "https://github.com/music-assistant/server/pull/9157",
+          "opened": "2026-12-18"
+        },
+        {
           "title": "Add an OpenID Connect client for the authorization code flow",
           "url": "https://github.com/music-assistant/server/pull/8863",
           "opened": "2026-12-09"
@@ -208,7 +213,7 @@
     {
       "repo": "eko/gocache",
       "url": "https://github.com/eko/gocache",
-      "stars": 2891,
+      "stars": 2892,
       "description": "☔️ A complete Go cache library that brings you multiple ways of managing your caches",
       "prs": [
         {
@@ -241,7 +246,7 @@
     {
       "repo": "argoproj/argo-helm",
       "url": "https://github.com/argoproj/argo-helm",
-      "stars": 2407,
+      "stars": 2408,
       "description": "ArgoProj Helm Charts",
       "prs": [
         {
@@ -274,7 +279,7 @@
     {
       "repo": "hoangsonww/Claude-Code-Agent-Monitor",
       "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
-      "stars": 1258,
+      "stars": 1262,
       "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "prs": [
         {
@@ -299,7 +304,7 @@
     {
       "repo": "madeofpendletonwool/PinePods",
       "url": "https://github.com/madeofpendletonwool/PinePods",
-      "stars": 1141,
+      "stars": 1143,
       "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "prs": [
         {
@@ -502,9 +507,29 @@
     {
       "repo": "dmarcguardhq/parse-dmarc",
       "url": "https://github.com/dmarcguardhq/parse-dmarc",
-      "stars": 241,
+      "stars": 242,
       "description": "DMARC aggregate report parser with a built-in dashboard. One Go binary, IMAP in, SQLite, Prometheus metrics, MCP server. Apache-2.0.",
       "prs": [
+        {
+          "title": "fix(parser): normalize result words and read RFC 9990 fields",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/268",
+          "merged": "2026-12-19"
+        },
+        {
+          "title": "fix(storage): keep SQLite temporary tables and sorts in memory",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/267",
+          "merged": "2026-12-19"
+        },
+        {
+          "title": "fix(api): send CORS headers only to configured origins",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/263",
+          "merged": "2026-12-19"
+        },
+        {
+          "title": "fix(imap): time out a connection the server stops answering",
+          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/262",
+          "merged": "2026-12-19"
+        },
         {
           "title": "feat(logger): JSON log format",
           "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/266",
@@ -531,26 +556,6 @@
           "title": "build: run the container as a non-root user",
           "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/276",
           "opened": "2026-12-09"
-        },
-        {
-          "title": "fix(parser): normalize result words and read RFC 9990 fields",
-          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/268",
-          "opened": "2026-11-21"
-        },
-        {
-          "title": "fix(storage): keep SQLite temporary tables and sorts in memory",
-          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/267",
-          "opened": "2026-11-21"
-        },
-        {
-          "title": "fix(api): send CORS headers only to configured origins",
-          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/263",
-          "opened": "2026-11-21"
-        },
-        {
-          "title": "fix(imap): time out a connection the server stops answering",
-          "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/262",
-          "opened": "2026-11-21"
         }
       ]
     },
@@ -630,7 +635,7 @@
     {
       "repo": "modernc-org/sqlite",
       "url": "https://github.com/modernc-org/sqlite",
-      "stars": 147,
+      "stars": 149,
       "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
       "prs": [
         {
