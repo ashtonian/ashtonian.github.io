@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
   "projects": [
     {
       "repo": "go-playground/validator",
       "url": "https://github.com/go-playground/validator",
-      "stars": 20254,
+      "stars": 20256,
       "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
       "prs": [
         {
@@ -19,7 +19,7 @@
     {
       "repo": "influxdata/telegraf",
       "url": "https://github.com/influxdata/telegraf",
-      "stars": 17962,
+      "stars": 17963,
       "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "prs": [
         {
@@ -33,7 +33,7 @@
     {
       "repo": "swaggo/swag",
       "url": "https://github.com/swaggo/swag",
-      "stars": 13056,
+      "stars": 13058,
       "description": "Automatically generate RESTful API documentation with Swagger 2.0 for Go.",
       "prs": [
         {
@@ -47,7 +47,7 @@
     {
       "repo": "invoiceninja/invoiceninja",
       "url": "https://github.com/invoiceninja/invoiceninja",
-      "stars": 10757,
+      "stars": 10766,
       "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "prs": [
         {
@@ -75,7 +75,7 @@
     {
       "repo": "mostlygeek/llama-swap",
       "url": "https://github.com/mostlygeek/llama-swap",
-      "stars": 6554,
+      "stars": 6568,
       "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "prs": [
         {
@@ -94,7 +94,7 @@
     {
       "repo": "prometheus-community/helm-charts",
       "url": "https://github.com/prometheus-community/helm-charts",
-      "stars": 6254,
+      "stars": 6256,
       "description": "Prometheus community Helm charts",
       "prs": [
         {
@@ -111,6 +111,11 @@
       "stars": 3670,
       "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
       "prs": [
+        {
+          "title": "Add ChaCha20-Poly1305 and DHE AES-GCM cipher suites",
+          "url": "https://github.com/vernemq/vernemq/pull/2477",
+          "merged": "2026-12-21"
+        },
         {
           "title": "Fix QoS 0 delivery after a subscriber queue restarts",
           "url": "https://github.com/vernemq/vernemq/pull/2633",
@@ -177,18 +182,13 @@
           "title": "Back off cluster reconnects with bounded jitter",
           "url": "https://github.com/vernemq/vernemq/pull/2482",
           "opened": "2026-02-28"
-        },
-        {
-          "title": "Add ChaCha20-Poly1305 and DHE AES-GCM cipher suites",
-          "url": "https://github.com/vernemq/vernemq/pull/2477",
-          "opened": "2026-02-11"
         }
       ]
     },
     {
       "repo": "music-assistant/server",
       "url": "https://github.com/music-assistant/server",
-      "stars": 3490,
+      "stars": 3496,
       "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "prs": [
         {
@@ -279,7 +279,7 @@
     {
       "repo": "hoangsonww/Claude-Code-Agent-Monitor",
       "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
-      "stars": 1262,
+      "stars": 1265,
       "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "prs": [
         {
@@ -304,7 +304,7 @@
     {
       "repo": "madeofpendletonwool/PinePods",
       "url": "https://github.com/madeofpendletonwool/PinePods",
-      "stars": 1146,
+      "stars": 1148,
       "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "prs": [
         {
@@ -408,23 +408,7 @@
           "merged": "2019-07-19"
         }
       ],
-      "open": [
-        {
-          "title": "expose field object publicly",
-          "url": "https://github.com/a8m/rql/pull/52",
-          "opened": "2023-08-07"
-        },
-        {
-          "title": "support custom ops",
-          "url": "https://github.com/a8m/rql/pull/51",
-          "opened": "2023-08-07"
-        },
-        {
-          "title": "add custom field name support (NameFn)",
-          "url": "https://github.com/a8m/rql/pull/50",
-          "opened": "2023-08-07"
-        }
-      ]
+      "open": []
     },
     {
       "repo": "sethreno/schemazen",
@@ -496,11 +480,6 @@
           "title": "Store each field as one allocation",
           "url": "https://github.com/tair-opensource/TairHash/pull/70",
           "opened": "2026-11-11"
-        },
-        {
-          "title": "add ds_store to gitignore, formatting",
-          "url": "https://github.com/tair-opensource/TairHash/pull/30",
-          "opened": "2022-06-15"
         }
       ]
     },
@@ -548,7 +527,7 @@
       ],
       "open": [
         {
-          "title": "fix(imap): leave a message unread when none of its reports was stored",
+          "title": "fix(imap): deadletter unparseable reports and retry failed saves",
           "url": "https://github.com/dmarcguardhq/parse-dmarc/pull/277",
           "opened": "2026-12-09"
         },
@@ -635,7 +614,7 @@
     {
       "repo": "modernc-org/sqlite",
       "url": "https://github.com/modernc-org/sqlite",
-      "stars": 150,
+      "stars": 151,
       "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
       "prs": [
         {
