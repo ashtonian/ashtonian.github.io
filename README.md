@@ -31,7 +31,7 @@ All in `config/_default/hugo.toml`.
 | `params.email` | string | `hello@ashtonkinslow.com` | Footer contact |
 | `params.github` | URL | GitHub profile | Footer link and JSON-LD `sameAs` |
 | `params.linkedin` | URL | LinkedIn profile | Footer link and JSON-LD `sameAs` |
-| `params.figuresAsOf` | date | `2026-12-21` | Date printed beside every figure; update it when the figures change or `data/upstream.json` is regenerated |
+| `params.figuresAsOf` | date | `2026-12-25` | Date printed beside every figure; update it when the figures change or `data/upstream.json` is regenerated |
 | `params.fonts` | list | Plex Sans, Plex Mono 400/500 | Font files; `preload` marks the one preloaded |
 | `params.matomo.trackerHost` | host | `t.m.ashtonkinslow.com` | The self-hosted Matomo tracker the analytics script loads from and reports to; remove `params.matomo` to build without analytics |
 | `params.matomo.siteId` | integer | `1` | This site's ID in Matomo |

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-25",
   "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
   "projects": [
     {
       "repo": "go-playground/validator",
       "url": "https://github.com/go-playground/validator",
-      "stars": 20256,
+      "stars": 20255,
       "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
       "prs": [
         {
@@ -19,7 +19,7 @@
     {
       "repo": "influxdata/telegraf",
       "url": "https://github.com/influxdata/telegraf",
-      "stars": 17963,
+      "stars": 17969,
       "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "prs": [
         {
@@ -33,7 +33,7 @@
     {
       "repo": "swaggo/swag",
       "url": "https://github.com/swaggo/swag",
-      "stars": 13058,
+      "stars": 13052,
       "description": "Automatically generate RESTful API documentation with Swagger 2.0 for Go.",
       "prs": [
         {
@@ -47,7 +47,7 @@
     {
       "repo": "invoiceninja/invoiceninja",
       "url": "https://github.com/invoiceninja/invoiceninja",
-      "stars": 10766,
+      "stars": 10789,
       "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "prs": [
         {
@@ -61,7 +61,7 @@
     {
       "repo": "FluentValidation/FluentValidation",
       "url": "https://github.com/FluentValidation/FluentValidation",
-      "stars": 9786,
+      "stars": 9784,
       "description": "A popular .NET validation library for building strongly-typed validation rules.",
       "prs": [
         {
@@ -75,7 +75,7 @@
     {
       "repo": "mostlygeek/llama-swap",
       "url": "https://github.com/mostlygeek/llama-swap",
-      "stars": 6568,
+      "stars": 6606,
       "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "prs": [
         {
@@ -94,7 +94,7 @@
     {
       "repo": "prometheus-community/helm-charts",
       "url": "https://github.com/prometheus-community/helm-charts",
-      "stars": 6256,
+      "stars": 6257,
       "description": "Prometheus community Helm charts",
       "prs": [
         {
@@ -108,7 +108,7 @@
     {
       "repo": "vernemq/vernemq",
       "url": "https://github.com/vernemq/vernemq",
-      "stars": 3670,
+      "stars": 3669,
       "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
       "prs": [
         {
@@ -188,9 +188,19 @@
     {
       "repo": "music-assistant/server",
       "url": "https://github.com/music-assistant/server",
-      "stars": 3496,
+      "stars": 3508,
       "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "prs": [
+        {
+          "title": "Add sign-in with an OpenID Connect provider",
+          "url": "https://github.com/music-assistant/server/pull/9157",
+          "merged": "2026-12-25"
+        },
+        {
+          "title": "Add an OpenID Connect client for the authorization code flow",
+          "url": "https://github.com/music-assistant/server/pull/8863",
+          "merged": "2026-12-25"
+        },
         {
           "title": "Keep an enabled admin when admins disable or delete each other",
           "url": "https://github.com/music-assistant/server/pull/8864",
@@ -199,14 +209,9 @@
       ],
       "open": [
         {
-          "title": "Add sign-in with an OpenID Connect provider",
-          "url": "https://github.com/music-assistant/server/pull/9157",
-          "opened": "2026-12-18"
-        },
-        {
-          "title": "Add an OpenID Connect client for the authorization code flow",
-          "url": "https://github.com/music-assistant/server/pull/8863",
-          "opened": "2026-12-09"
+          "title": "Let an OpenID Connect sign-in find, link or create its user",
+          "url": "https://github.com/music-assistant/server/pull/9366",
+          "opened": "2026-12-24"
         }
       ]
     },
@@ -232,7 +237,7 @@
     {
       "repo": "awesome-mqtt/awesome-mqtt",
       "url": "https://github.com/awesome-mqtt/awesome-mqtt",
-      "stars": 2422,
+      "stars": 2423,
       "description": "Curated list of MQTT brokers, clients, tools, resources and more.",
       "prs": [
         {
@@ -246,7 +251,7 @@
     {
       "repo": "argoproj/argo-helm",
       "url": "https://github.com/argoproj/argo-helm",
-      "stars": 2408,
+      "stars": 2409,
       "description": "ArgoProj Helm Charts",
       "prs": [
         {
@@ -279,7 +284,7 @@
     {
       "repo": "hoangsonww/Claude-Code-Agent-Monitor",
       "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
-      "stars": 1265,
+      "stars": 1279,
       "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "prs": [
         {
@@ -304,7 +309,7 @@
     {
       "repo": "madeofpendletonwool/PinePods",
       "url": "https://github.com/madeofpendletonwool/PinePods",
-      "stars": 1148,
+      "stars": 1153,
       "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "prs": [
         {
@@ -486,7 +491,7 @@
     {
       "repo": "dmarcguardhq/parse-dmarc",
       "url": "https://github.com/dmarcguardhq/parse-dmarc",
-      "stars": 242,
+      "stars": 243,
       "description": "DMARC aggregate report parser with a built-in dashboard. One Go binary, IMAP in, SQLite, Prometheus metrics, MCP server. Apache-2.0.",
       "prs": [
         {
@@ -565,7 +570,7 @@
     {
       "repo": "vernemq/docker-vernemq",
       "url": "https://github.com/vernemq/docker-vernemq",
-      "stars": 184,
+      "stars": 183,
       "description": "VerneMQ Docker image - Starts the VerneMQ MQTT broker and listens on 1883 and 8080 (for websockets).",
       "prs": [
         {
@@ -614,7 +619,7 @@
     {
       "repo": "modernc-org/sqlite",
       "url": "https://github.com/modernc-org/sqlite",
-      "stars": 151,
+      "stars": 153,
       "description": "Pure-Go SQLite, no cgo. Official mirror of gitlab.com/cznic/sqlite — issues and PRs welcome here.",
       "prs": [
         {
