@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "source": "GitHub search: public pull requests by ashtonian in repositories outside that account and its organisations",
   "projects": [
     {
       "repo": "go-playground/validator",
       "url": "https://github.com/go-playground/validator",
-      "stars": 20255,
+      "stars": 20256,
       "description": ":100:Go Struct and Field validation, including Cross Field, Cross Struct, Map, Slice and Array diving",
       "prs": [
         {
@@ -19,7 +19,7 @@
     {
       "repo": "influxdata/telegraf",
       "url": "https://github.com/influxdata/telegraf",
-      "stars": 17970,
+      "stars": 17972,
       "description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
       "prs": [
         {
@@ -47,7 +47,7 @@
     {
       "repo": "invoiceninja/invoiceninja",
       "url": "https://github.com/invoiceninja/invoiceninja",
-      "stars": 10797,
+      "stars": 10807,
       "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
       "prs": [
         {
@@ -75,7 +75,7 @@
     {
       "repo": "mostlygeek/llama-swap",
       "url": "https://github.com/mostlygeek/llama-swap",
-      "stars": 6615,
+      "stars": 6624,
       "description": "Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it, you probably don't need it.",
       "prs": [
         {
@@ -94,7 +94,7 @@
     {
       "repo": "prometheus-community/helm-charts",
       "url": "https://github.com/prometheus-community/helm-charts",
-      "stars": 6255,
+      "stars": 6256,
       "description": "Prometheus community Helm charts",
       "prs": [
         {
@@ -108,9 +108,14 @@
     {
       "repo": "vernemq/vernemq",
       "url": "https://github.com/vernemq/vernemq",
-      "stars": 3669,
+      "stars": 3670,
       "description": "A distributed MQTT message broker based on Erlang/OTP. Built for high quality & Industrial use cases. The VerneMQ mission is active & the project maintained. Thank you for your support!",
       "prs": [
+        {
+          "title": "Skip SWC gossip updates that don't change the cluster state",
+          "url": "https://github.com/vernemq/vernemq/pull/2656",
+          "merged": "2026-12-26"
+        },
         {
           "title": "Add ChaCha20-Poly1305 and DHE AES-GCM cipher suites",
           "url": "https://github.com/vernemq/vernemq/pull/2477",
@@ -159,11 +164,6 @@
       ],
       "open": [
         {
-          "title": "Skip SWC gossip updates that don't change the cluster state",
-          "url": "https://github.com/vernemq/vernemq/pull/2656",
-          "opened": "2026-12-25"
-        },
-        {
           "title": "Retry SWC membership broadcasts after cluster changes",
           "url": "https://github.com/vernemq/vernemq/pull/2487",
           "opened": "2026-03-02"
@@ -193,7 +193,7 @@
     {
       "repo": "music-assistant/server",
       "url": "https://github.com/music-assistant/server",
-      "stars": 3510,
+      "stars": 3516,
       "description": "Music Assistant is a free, opensource Media library manager that connects to your streaming services and a wide range of connected speakers. The server is the beating heart, the core of Music Assistant and must run on an always-on device like a Raspberry Pi, a NAS or an Intel NUC or alike.",
       "prs": [
         {
@@ -255,7 +255,7 @@
     {
       "repo": "argoproj/argo-helm",
       "url": "https://github.com/argoproj/argo-helm",
-      "stars": 2409,
+      "stars": 2410,
       "description": "ArgoProj Helm Charts",
       "prs": [
         {
@@ -288,7 +288,7 @@
     {
       "repo": "hoangsonww/Claude-Code-Agent-Monitor",
       "url": "https://github.com/hoangsonww/Claude-Code-Agent-Monitor",
-      "stars": 1280,
+      "stars": 1281,
       "description": "🚀 A real-time monitoring dashboard for Claude Code & Codex, built with SQLite3, Node.js, Express, React, Vite, TailwindCSS, & WebSockets. It tracks sessions, agent activity, tool usage, and subagent orchestration, providing live analytics, a Kanban status board, status notifications, a cute buddy, & an interactive web UI/MacOS/Windows native app.",
       "prs": [
         {
@@ -313,7 +313,7 @@
     {
       "repo": "madeofpendletonwool/PinePods",
       "url": "https://github.com/madeofpendletonwool/PinePods",
-      "stars": 1155,
+      "stars": 1158,
       "description": "Pinepods is a complete podcast management system that allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!",
       "prs": [
         {
